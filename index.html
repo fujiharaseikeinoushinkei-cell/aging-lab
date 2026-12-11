@@ -1,0 +1,619 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>老化予防ラボ｜健康長寿と若々しさのニュースメディア（試作）</title>
+<meta name="description" content="眠る・食べる・動くなど、老化予防の研究で分かっていることを根拠の強さと一緒に届けるニュースメディアの試作サイトです。" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:#fff;color:#1a1a1a;
+    font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI",Meiryo,sans-serif;
+    -webkit-font-smoothing:antialiased;line-height:1.7;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  button{font-family:inherit;cursor:pointer;background:none;border:none;color:inherit}
+  button,input{min-height:44px}
+  img,svg{display:block}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+
+  /* ===== Header ===== */
+  header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid #e6e6e6}
+  .head-row{display:flex;align-items:center;gap:10px;padding:10px 0}
+  .logo{display:flex;align-items:center;gap:9px;text-align:left;padding:4px 0;min-height:44px}
+  .logo-mark{width:34px;height:34px;flex:none}
+  .logo-name{font-size:21px;font-weight:900;letter-spacing:.01em;line-height:1.15;white-space:nowrap}
+  .logo-name .thin{color:#8a8a8a;font-weight:500}
+  .logo-sub{display:none;color:#777;font-size:11.5px;margin-left:4px}
+  .head-actions{margin-left:auto;display:flex;align-items:center;gap:6px}
+  .btn-news{background:#111;color:#fff;font-weight:700;font-size:13.5px;padding:0 16px;height:44px;display:none;align-items:center}
+  .btn-news:hover{background:#333}
+  .icon-btn{width:44px;height:44px;display:grid;place-items:center;border-radius:50%}
+  .icon-btn:hover{background:#f2f2f2}
+  .icon-btn svg{width:21px;height:21px}
+
+  /* category nav */
+  nav.cats{display:flex;flex-wrap:wrap;gap:2px 18px;border-top:1px solid #eee}
+  nav.cats button{
+    position:relative;font-size:14.5px;font-weight:700;padding:11px 2px 13px;min-height:44px;color:#222;white-space:nowrap;
+  }
+  nav.cats button::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--c,#ccc);opacity:.35;border-radius:2px 2px 0 0}
+  nav.cats button[aria-current="true"]{color:var(--c)}
+  nav.cats button[aria-current="true"]::after{opacity:1}
+
+  /* search */
+  .search-bar{display:none;border-top:1px solid #eee;padding:12px 0}
+  .search-bar.open{display:block}
+  .search-bar form{display:flex;gap:8px}
+  .search-bar input{flex:1;border:1.5px solid #ccc;border-radius:8px;padding:0 14px;font-size:16px;font-family:inherit;min-width:0}
+  .search-bar input:focus{outline:2px solid #3b5bdb;outline-offset:1px;border-color:transparent}
+  .search-bar .go{background:#111;color:#fff;font-weight:700;padding:0 20px;border-radius:8px}
+
+  /* ===== Hero ===== */
+  .hero{position:relative;margin-top:0;overflow:hidden;background:#fff}
+  .hero-art{position:absolute;inset:0}
+  .hero-art svg{width:100%;height:100%}
+  .hero-inner{position:relative;padding:118px 20px 26px;color:#fff;background:linear-gradient(to top,rgba(10,14,30,.82) 0%,rgba(10,14,30,.45) 45%,rgba(10,14,30,0) 78%)}
+  .hero-tag{display:inline-block;background:#e84393;color:#fff;font-size:12px;font-weight:700;padding:3px 12px;letter-spacing:.08em}
+  .hero h1{margin:12px 0 6px;font-size:34px;font-weight:900;line-height:1.25;text-shadow:0 2px 14px rgba(0,0,0,.35)}
+  .hero p{margin:0;font-size:14.5px;max-width:34em;text-shadow:0 1px 8px rgba(0,0,0,.4)}
+
+  /* ===== Layout ===== */
+  .layout{display:block;padding-top:8px;padding-bottom:56px}
+  .list-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:2px solid #111;padding:22px 0 10px}
+  .list-head h2{margin:0;font-size:19px;font-weight:900}
+  .list-head .count-note{color:#888;font-size:12.5px;white-space:nowrap}
+
+  /* evidence filter */
+  .filters{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:14px 0 4px}
+  .filters .f-label{font-size:13px;font-weight:700;color:#555;margin-right:2px}
+  .chip{border:1.5px solid #d5d5d5;border-radius:999px;padding:0 16px;height:40px;font-size:13.5px;font-weight:700;color:#444;background:#fff}
+  .chip[aria-pressed="true"]{background:#111;color:#fff;border-color:#111}
+
+  /* article list */
+  .article{display:grid;grid-template-columns:118px minmax(0,1fr);gap:14px;width:100%;text-align:left;padding:18px 0;border-bottom:1px solid #e8e8e8;align-items:start}
+  .article>span{min-width:0}
+  .article .thumb{border-radius:8px;overflow:hidden;aspect-ratio:4/3}
+  .article .thumb svg{width:100%;height:100%}
+  .article .cat{font-size:12px;font-weight:700;color:var(--c,#3b5bdb)}
+  .article h3{margin:3px 0 8px;font-size:16.5px;font-weight:700;line-height:1.5}
+  .article:hover h3{text-decoration:underline;text-underline-offset:3px}
+  .meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;color:#8a8a8a;font-size:12.5px}
+  .ev{border:1px solid #bbb;border-radius:3px;padding:1px 7px;color:#555;font-size:11.5px;background:#fff}
+  .ev b{font-weight:700}
+  .ev.e3{border-color:#2b8a3e;color:#2b8a3e}
+  .ev.e2{border-color:#e67700;color:#c25e00}
+  .ev.e1{border-color:#868e96;color:#666}
+  .empty{padding:44px 0;text-align:center;color:#777}
+  .empty button{margin-top:10px;border:1.5px solid #111;border-radius:999px;padding:0 22px;font-weight:700}
+
+  /* sidebar */
+  aside{margin-top:40px}
+  .side-box{margin-bottom:38px}
+  .side-box>h2{font-size:17px;font-weight:900;border-bottom:2px solid #111;padding-bottom:9px;margin:0 0 16px}
+  .legend{display:grid;gap:12px}
+  .legend .row{display:flex;gap:12px;align-items:flex-start}
+  .legend .ev{flex:none;margin-top:2px}
+  .legend p{margin:0;font-size:13.5px;color:#444;line-height:1.65}
+  .follow-note{font-size:13.5px;color:#555;margin:0 0 12px}
+  .follow-chips{display:flex;flex-wrap:wrap;gap:8px}
+  .follow-chips .chip[aria-pressed="true"]{background:var(--c,#111);border-color:var(--c,#111)}
+  .rank-item{display:grid;grid-template-columns:26px 74px 1fr;gap:12px;width:100%;text-align:left;padding:12px 0;border-bottom:1px solid #eee;align-items:start}
+  .rank-num{font-size:21px;font-weight:900;color:#e84393;line-height:1.2}
+  .rank-item .thumb{border-radius:6px;overflow:hidden;aspect-ratio:4/3}
+  .rank-item .thumb svg{width:100%;height:100%}
+  .rank-item h3{margin:0;font-size:14px;font-weight:700;line-height:1.55}
+  .rank-item:hover h3{text-decoration:underline;text-underline-offset:3px}
+  .promo{background:#f4f4ef;padding:20px;border-radius:4px}
+  .promo h3{margin:0 0 6px;font-size:16px;font-weight:900;line-height:1.5}
+  .promo p{margin:0 0 14px;font-size:13.5px;color:#555}
+
+  /* ===== Article detail ===== */
+  #detail{display:none;padding-top:20px;padding-bottom:64px}
+  #detail.open{display:block}
+  .back-btn{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:14px;padding:8px 4px;min-height:44px;color:#333}
+  .detail-cat{font-size:13px;font-weight:700;color:var(--c,#3b5bdb);margin-top:8px}
+  #detail h1{font-size:25px;font-weight:900;line-height:1.45;margin:6px 0 14px}
+  .detail-hero{border-radius:10px;overflow:hidden;margin:18px 0 8px;aspect-ratio:16/8}
+  .detail-hero svg{width:100%;height:100%}
+  .detail-body{max-width:42em}
+  .detail-body h2{font-size:19px;font-weight:900;margin:34px 0 10px;padding-bottom:7px;border-bottom:2px solid #111}
+  .detail-body p{margin:0 0 14px;font-size:16px;line-height:1.9;color:#262626}
+  .points{background:#f7f8fa;border-radius:10px;padding:18px 20px 8px;margin:6px 0 4px}
+  .points li{margin-bottom:12px;font-size:15.5px;line-height:1.8}
+  .points ul{margin:0;padding-left:1.2em}
+  .caution{border:1.5px solid #f0c36d;background:#fffaf0;border-radius:10px;padding:16px 20px;font-size:14.5px;line-height:1.8;color:#5c4a1f}
+  .related{margin-top:48px}
+  .related>h2{font-size:18px;font-weight:900;border-bottom:2px solid #111;padding-bottom:9px;margin:0}
+
+  /* ===== Footer ===== */
+  footer{background:#f4f4f1;margin-top:0;padding:44px 0 34px}
+  .foot-logo{display:flex;align-items:center;gap:8px;font-weight:900;font-size:18px;margin-bottom:28px}
+  .foot-logo .thin{color:#8a8a8a;font-weight:500}
+  .foot-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px 20px}
+  .foot-grid h3{font-size:14px;font-weight:900;margin:0 0 12px}
+  .foot-grid ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+  .foot-grid button,.foot-grid span{font-size:13.5px;color:#444;text-align:left;padding:6px 0;min-height:36px;display:inline-flex;align-items:center}
+  .foot-grid button:hover{text-decoration:underline}
+  .disclaimer{border-top:1px solid #ddd;margin-top:36px;padding-top:18px;font-size:12px;color:#888;line-height:1.8}
+  .copyright{font-size:12px;color:#999;margin-top:10px}
+
+  @media (min-width:640px){
+    .wrap{padding:0 24px}
+    .logo-sub{display:inline}
+    .btn-news{display:inline-flex}
+    .hero-inner{padding:170px 36px 34px}
+    .hero h1{font-size:44px}
+    .hero p{font-size:15.5px}
+    .article{grid-template-columns:196px 1fr;gap:22px;padding:22px 0}
+    .article h3{font-size:18.5px}
+    #detail h1{font-size:32px}
+    .foot-grid{grid-template-columns:repeat(4,1fr)}
+  }
+  @media (min-width:960px){
+    .layout{display:grid;grid-template-columns:minmax(0,1fr) 308px;gap:52px;align-items:start}
+    aside{margin-top:22px;position:sticky;top:132px}
+    .hero{margin-top:0}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="head-row">
+      <button class="logo" id="logoBtn" aria-label="トップへ戻る">
+        <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#e84393"/><stop offset=".5" stop-color="#f59f00"/><stop offset="1" stop-color="#1971c2"/>
+          </linearGradient></defs>
+          <circle cx="20" cy="20" r="16" fill="none" stroke="url(#lg)" stroke-width="5"/>
+          <circle cx="20" cy="20" r="5.5" fill="#2b8a3e"/>
+        </svg>
+        <span class="logo-name">老化予防<span class="thin">ラボ</span></span>
+        <span class="logo-sub">健康長寿と若々しさのニュースメディア</span>
+      </button>
+      <div class="head-actions">
+        <button class="btn-news" id="newsBtn">ニュースレター</button>
+        <button class="icon-btn" id="searchBtn" aria-label="記事を検索" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+        </button>
+      </div>
+    </div>
+    <nav class="cats" id="catNav" aria-label="テーマ"></nav>
+    <div class="search-bar" id="searchBar">
+      <form id="searchForm">
+        <input type="search" id="searchInput" placeholder="キーワードで記事を探す（例：筋トレ、睡眠）" aria-label="キーワード">
+        <button class="go" type="submit">検索</button>
+      </form>
+    </div>
+  </div>
+</header>
+
+<main id="homeView">
+  <section class="hero">
+    <div class="wrap" style="padding:0">
+      <div style="position:relative">
+        <div class="hero-art" id="heroArt" aria-hidden="true"></div>
+        <div class="hero-inner">
+          <span class="hero-tag" id="heroTag">テーマ</span>
+          <h1 id="heroTitle">老化予防、全般</h1>
+          <p id="heroSub">眠る・食べる・動く。研究で分かっていることを、根拠の強さと一緒に。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap layout">
+    <section aria-label="記事一覧">
+      <div class="list-head">
+        <h2 id="listTitle">新着記事</h2>
+        <span class="count-note" id="countNote"></span>
+      </div>
+      <div class="filters" id="evFilters" aria-label="根拠の強さで絞り込む">
+        <span class="f-label">根拠の強さ</span>
+      </div>
+      <div id="articleList"></div>
+      <div class="empty" id="emptyState" hidden>
+        <p>条件に合う記事が見つかりませんでした。</p>
+        <button id="resetBtn">絞り込みをリセット</button>
+      </div>
+    </section>
+
+    <aside>
+      <div class="side-box">
+        <h2>「根拠の強さ」の見方</h2>
+        <div class="legend">
+          <div class="row"><span class="ev e3">根拠 <b>確立</b></span><p>複数の質の高い研究や公的ガイドラインで、ほぼ結論が出ているもの。</p></div>
+          <div class="row"><span class="ev e2">根拠 <b>有望</b></span><p>良い結果が増えているが、対象や条件によって差があり、まだ断定できないもの。</p></div>
+          <div class="row"><span class="ev e1">根拠 <b>初期</b></span><p>動物実験や小規模な研究が中心。話題性と確かさを分けて読むための目印です。</p></div>
+        </div>
+      </div>
+
+      <div class="side-box promo" id="followBox">
+        <h3>気になるテーマをフォロー</h3>
+        <p>選んだテーマの新着を、週1回のニュースレターでまとめてお届けする予定です。まずは気になるテーマを選んでみてください。</p>
+        <div class="follow-chips" id="followChips"></div>
+        <p class="follow-note" id="followNote" style="margin:14px 0 0"></p>
+      </div>
+
+      <div class="side-box">
+        <h2>よく読まれている記事</h2>
+        <div id="ranking"></div>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<main id="detail" class="wrap" aria-label="記事本文">
+  <button class="back-btn" id="backBtn">← 記事一覧に戻る</button>
+  <div id="detailContent"></div>
+  <section class="related">
+    <h2>あわせて読みたい</h2>
+    <div id="relatedList"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-logo">
+      <svg width="26" height="26" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="none" stroke="#e84393" stroke-width="5"/><circle cx="20" cy="20" r="5.5" fill="#2b8a3e"/></svg>
+      老化予防<span class="thin">ラボ</span>
+    </div>
+    <div class="foot-grid">
+      <div>
+        <h3>テーマ</h3>
+        <ul id="footCats"></ul>
+      </div>
+      <div>
+        <h3>読み方</h3>
+        <ul>
+          <li><span>根拠の強さ（確立／有望／初期）</span></li>
+          <li><span>研究の「対象」と「条件」を見る</span></li>
+          <li><span>話題の成分は初期根拠から疑う</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>編集について</h3>
+        <ul>
+          <li><span>編集方針・根拠の付け方</span></li>
+          <li><span>出典の確認について</span></li>
+          <li><span>訂正・更新のお知らせ</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>老化予防ラボ</h3>
+        <ul>
+          <li><span>運営について</span></li>
+          <li><span>お問い合わせ</span></li>
+          <li><span>プライバシーポリシー</span></li>
+        </ul>
+      </div>
+    </div>
+    <p class="disclaimer">記事は情報提供を目的としたもので、診断や治療の代わりになるものではありません。持病のある方や服薬中の方は、生活習慣の変更やサプリメントの利用について主治医にご相談ください。</p>
+    <p class="copyright">© 老化予防ラボ（試作）</p>
+  </div>
+</footer>
+
+<script>
+var CATS = [
+  {id:"all",   label:"トップ",       color:"#e84393", hero:"老化予防、全般", sub:"眠る・食べる・動く。研究で分かっていることを、根拠の強さと一緒に。", sky:["#ffe3ec","#c5f6fa"], ground:"#8ce99a", sun:"#ffd43b"},
+  {id:"sleep", label:"眠る",         color:"#3b5bdb", hero:"眠る", sub:"眠るについての記事。研究で分かっていることを、根拠の強さと一緒に。", sky:["#1c2a5e","#4c6ef5"], ground:"#2b3a6b", sun:"#ffe8a3"},
+  {id:"eat",   label:"食べる",       color:"#2b8a3e", hero:"食べる", sub:"食べるについての記事。筋肉と血管を守る食事の組み立て方を、根拠と一緒に。", sky:["#fff4e0","#d3f9d8"], ground:"#69db7c", sun:"#ffa94d"},
+  {id:"move",  label:"動く",         color:"#e8590c", hero:"動く", sub:"動くについての記事。有酸素運動と筋トレで、体力年齢を巻き戻すヒントを。", sky:["#e7f5ff","#ffe8cc"], ground:"#ffa94d", sun:"#ff922b"},
+  {id:"skin",  label:"肌と美容",     color:"#d6336c", hero:"肌と美容", sub:"肌と美容についての記事。紫外線と乾燥から肌を守る、確かな基本を。", sky:["#fff0f6","#ffe3ec"], ground:"#faa2c1", sun:"#fcc2d7"},
+  {id:"brain", label:"脳と心",       color:"#7048e8", hero:"脳と心", sub:"脳と心についての記事。認知機能とつながりを守る暮らし方を、研究から。", sky:["#f3f0ff","#d0bfff"], ground:"#9775fa", sun:"#e5dbff"},
+  {id:"check", label:"検査と数値",   color:"#1971c2", hero:"検査と数値", sub:"検査と数値についての記事。健康診断の数字を、次の一手に変える読み方。", sky:["#e7f5ff","#a5d8ff"], ground:"#4dabf7", sun:"#d0ebff"},
+  {id:"supp",  label:"サプリ・成分", color:"#e67700", hero:"サプリ・成分", sub:"サプリ・成分についての記事。話題と根拠を分けて、冷静に選ぶための材料を。", sky:["#fff9db","#ffe8cc"], ground:"#ffd43b", sun:"#fff3bf"}
+];
+function catOf(id){ for(var i=0;i<CATS.length;i++) if(CATS[i].id===id) return CATS[i]; return CATS[0]; }
+
+/* line icons per category (stroke paths in a 48 box) */
+var ICONS = {
+  sleep:'<path d="M34 30A15 15 0 1 1 18 8a12 12 0 0 0 16 22Z"/><path d="M38 10l1 3 3 1-3 1-1 3-1-3-3-1 3-1z"/>',
+  eat:'<path d="M8 22h32a16 16 0 0 1-32 0Z"/><path d="M16 15c0-3 4-3 4-6M26 15c0-3 4-3 4-6"/>',
+  move:'<path d="M10 18v12M17 13v22M31 13v22M38 18v12M17 24h14"/>',
+  skin:'<circle cx="24" cy="24" r="9"/><path d="M24 6v5M24 37v5M6 24h5M37 24h5M11 11l3.5 3.5M33.5 33.5 37 37M37 11l-3.5 3.5M14.5 33.5 11 37"/>',
+  brain:'<path d="M24 38s-13-8.2-13-18a7.5 7.5 0 0 1 13-5 7.5 7.5 0 0 1 13 5c0 9.8-13 18-13 18Z"/>',
+  check:'<path d="M9 39V9M9 39h30"/><path d="M15 32l7-9 6 5 9-13"/>',
+  supp:'<rect x="10" y="17" width="28" height="14" rx="7" transform="rotate(-30 24 24)"/><path d="M19 15l10 18" transform="rotate(-30 24 24)"/>',
+  all:'<circle cx="24" cy="24" r="14"/><circle cx="24" cy="24" r="4" fill="currentColor" stroke="none"/>'
+};
+
+function thumbSVG(catId, keyword, seed){
+  var c = catOf(catId);
+  var gid = "g"+catId+seed;
+  return '<svg viewBox="0 0 200 150" role="img" aria-label="'+keyword+'のイメージ">'
+    + '<defs><linearGradient id="'+gid+'" x1="0" y1="0" x2="1" y2="1">'
+    + '<stop offset="0" stop-color="'+c.sky[0]+'"/><stop offset="1" stop-color="'+c.sky[1]+'"/></linearGradient></defs>'
+    + '<rect width="200" height="150" fill="url(#'+gid+')"/>'
+    + '<circle cx="162" cy="34" r="20" fill="'+c.sun+'" opacity=".85"/>'
+    + '<path d="M0 118 Q60 92 120 112 T200 104 V150 H0Z" fill="'+c.ground+'" opacity=".8"/>'
+    + '<g transform="translate(118,58) scale(1.25)" fill="none" stroke="'+c.color+'" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" color="'+c.color+'">'+ICONS[catId]+'</g>'
+    + '<rect x="12" y="16" width="'+(keyword.length*15+18)+'" height="34" rx="5" fill="#fff" opacity=".94"/>'
+    + '<text x="21" y="39" font-size="16" font-weight="900" fill="#1a1a1a" font-family="inherit">'+keyword+'</text>'
+    + '</svg>';
+}
+function heroSVG(catId){
+  var c = catOf(catId);
+  var stars = "";
+  if(catId==="sleep"){
+    var pts=[[60,40],[150,26],[260,54],[420,30],[560,60],[700,34],[840,52],[980,28],[1080,66],[340,86],[640,96],[920,92]];
+    for(var i=0;i<pts.length;i++) stars+='<circle cx="'+pts[i][0]+'" cy="'+pts[i][1]+'" r="2.4" fill="#fff" opacity=".85"/>';
+  }
+  return '<svg viewBox="0 0 1120 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'
+    + '<defs><linearGradient id="heroG" x1="0" y1="0" x2="0" y2="1">'
+    + '<stop offset="0" stop-color="'+c.sky[0]+'"/><stop offset="1" stop-color="'+c.sky[1]+'"/></linearGradient></defs>'
+    + '<rect width="1120" height="420" fill="url(#heroG)"/>'+stars
+    + '<circle cx="905" cy="105" r="58" fill="'+c.sun+'" opacity=".9"/>'
+    + '<path d="M0 320 Q240 250 520 305 T1120 285 V420 H0Z" fill="'+c.ground+'" opacity=".75"/>'
+    + '<path d="M0 365 Q300 310 640 352 T1120 340 V420 H0Z" fill="'+c.color+'" opacity=".45"/>'
+    + '<g transform="translate(820,215) scale(2.6)" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" color="#fff" opacity=".92">'+(ICONS[catId]||ICONS.all)+'</g>'
+    + '</svg>';
+}
+
+/* ev: 3=確立 2=有望 1=初期 */
+var ARTICLES = [
+ {id:1,cat:"move",kw:"週150分",ev:3,min:6,date:"2026.12.11",rank:1,
+  title:"週150分の有酸素運動で何が変わる？心肺機能と老化の関係",
+  lead:"成人の運動ガイドラインで繰り返し示される目安が「中強度の有酸素運動を週150分」。これは息が弾む程度の早歩きを、1日約22分に分けた量です。心肺機能（最大酸素摂取量）は加齢とともに低下しますが、定期的な有酸素運動でその低下を緩やかにできることが、多くの研究で一致しています。",
+  points:["早歩き・自転車・水泳など、会話はできるが歌えない程度の強さが目安です。","10分単位の積み重ねでも効果が期待でき、まとまった時間がなくても始められます。","筋トレと組み合わせると、筋力と心肺機能の両方を守りやすくなります。"],
+  note:"運動習慣のない方や持病のある方は、いきなり目標量を目指さず、短い時間から少しずつ増やしてください。胸の痛みや強い息切れがある場合は運動を中止し、受診を検討してください。"},
+ {id:2,cat:"sleep",kw:"7時間前後",ev:3,min:5,date:"2026.12.10",rank:3,
+  title:"睡眠時間は7時間前後が目安？短すぎても長すぎても増えるリスク",
+  lead:"大規模な追跡研究では、睡眠時間が短い人だけでなく、長すぎる人でも生活習慣病や死亡のリスクが高い傾向が報告されています。多くの研究でリスクが最も低く見えるのは、およそ7時間前後です。ただし「長く寝る」こと自体が原因とは限らず、体調不良のサインである可能性も指摘されています。",
+  points:["まずは起床時刻をそろえ、睡眠のリズムを安定させることが先決です。","日中の強い眠気がある場合は、時間だけでなく睡眠の質（無呼吸など）も疑います。","昼寝は短時間（20〜30分程度）にとどめると夜の眠りを妨げにくくなります。"],
+  note:"いびきや睡眠中の呼吸停止を指摘された方、眠気が日常生活に支障をきたす方は、睡眠外来などへの相談をおすすめします。"},
+ {id:3,cat:"eat",kw:"たんぱく質",ev:3,min:6,date:"2026.12.09",rank:2,
+  title:"たんぱく質は「量」より「分け方」。筋肉を守る食事の組み立て",
+  lead:"加齢とともに筋肉は減りやすくなり、同じ量のたんぱく質でも筋肉の合成反応が鈍くなることが知られています。そのため高齢期ほど、1日の総量を確保しつつ、朝・昼・夜に分けてとることが勧められます。朝食がパンとコーヒーだけ、という方はまず朝に一品足すところからです。",
+  points:["卵・ヨーグルト・納豆・魚・肉など、毎食「手のひら1つ分」のたんぱく源を意識します。","運動した日は、運動後の食事でもたんぱく質をしっかりとりましょう。","腎臓の病気がある方は、たんぱく質量の調整が必要な場合があります。"],
+  note:"プロテイン製品は食事で不足する分の補助として位置づけ、食事そのものを置き換え続けないようにしましょう。"},
+ {id:4,cat:"skin",kw:"紫外線対策",ev:3,min:5,date:"2026.12.08",rank:5,
+  title:"紫外線は肌老化の最大要因？日焼け止めの正しい使い方",
+  lead:"シワやたるみ、シミといった肌の見た目の老化は、加齢そのものより長年浴びてきた紫外線の影響が大きいとされています。日焼け止めを日常的に使うことで肌老化の進行が緩やかになることは、比較試験でも示されています。大切なのは、量と塗り直しです。",
+  points:["顔全体でパール粒2つ分が目安。少なすぎると表示通りの効果が得られません。","汗をかいたり屋外に長くいる日は、2〜3時間ごとの塗り直しを意識します。","帽子や日傘、長袖との併用が最も確実な対策です。"],
+  note:"肌に合わない場合は無理に続けず、成分の異なる製品や衣服での対策に切り替えてください。急に大きくなったシミやほくろは皮膚科で確認を。"},
+ {id:5,cat:"brain",kw:"つながり",ev:2,min:6,date:"2026.12.07",rank:4,
+  title:"人とのつながりが認知機能を守る？孤独と老化の研究",
+  lead:"社会的なつながりの少なさや孤独感は、認知症のリスク上昇と関連することが複数の追跡研究で報告されています。会話や共同作業は脳への刺激になるだけでなく、運動や食事のリズムを保つ助けにもなります。ただし、つながりの「量」より「質」が大切だという指摘もあります。",
+  points:["週に一度でも、決まった相手と会う・話す予定があることが支えになります。","趣味の集まりやボランティアなど、役割のある参加が続けやすくなります。","オンラインの交流も、対面が難しい時期の代替として役立ちます。"],
+  note:"気分の落ち込みや意欲の低下が続く場合は、孤独の問題として片づけず、医療機関への相談も選択肢に入れてください。"},
+ {id:6,cat:"check",kw:"3つの数値",ev:3,min:6,date:"2026.12.06",
+  title:"血圧・血糖・脂質。健康診断の数値でまず見るべき3つ",
+  lead:"健康診断の結果で老化予防の観点からまず確認したいのは、血圧、血糖（HbA1c）、脂質（LDLコレステロールなど）の3つです。いずれも自覚症状なく血管を傷つけ、心筋梗塞や脳卒中のリスクを高めます。数値そのものより、前年からの変化の向きを見ることが大切です。",
+  points:["家庭血圧は朝と夜に測り、平均値で判断するのが基本です。","HbA1cは過去1〜2か月の血糖の平均を映す指標で、空腹時血糖と合わせて見ます。","基準値を超えた項目は、再検査や受診の目安を結果票で確認しましょう。"],
+  note:"数値の解釈は年齢や持病によって変わります。自己判断で薬を止めたり、極端な食事制限をしたりしないでください。"},
+ {id:7,cat:"move",kw:"週2回の筋トレ",ev:3,min:5,date:"2026.12.05",
+  title:"筋トレは週2回から。サルコペニア予防の基本",
+  lead:"加齢に伴う筋肉量と筋力の低下はサルコペニアと呼ばれ、転倒や要介護のリスクにつながります。これを防ぐ中心的な対策が、週2回程度の筋力トレーニングです。自重のスクワットや椅子からの立ち上がりなど、大きな筋肉を使う種目から始められます。",
+  points:["太もも・お尻・背中など大きな筋肉を優先すると、日常動作に直結します。","「あと2〜3回で限界」程度の負荷を、無理のない範囲で目指します。","たんぱく質の摂取とセットにすることで、筋肉の維持を助けます。"],
+  note:"関節の痛みがある場合は、可動域を小さくしたり種目を変えたりして、痛みのない範囲で行ってください。"},
+ {id:8,cat:"sleep",kw:"寝る前スマホ",ev:2,min:4,date:"2026.12.04",
+  title:"寝る前のスマホは本当に眠りを妨げる？光と「つい見てしまう」習慣",
+  lead:"画面の光が体内時計を遅らせる可能性は指摘されていますが、影響の大きさは使い方次第というのが研究の実情です。むしろ問題になりやすいのは、動画やSNSで就寝時刻そのものが後ろ倒しになること。対策は「禁止」より「終わりの仕組みづくり」が現実的です。",
+  points:["充電場所を寝室の外にするなど、物理的に離れる工夫が効きます。","夜間モードや画面の明るさ調整で、光の影響はある程度抑えられます。","寝る前の30分は、読書やストレッチなど別の習慣に置き換えましょう。"],
+  note:"スマホを手放せない背景に不安やストレスがある場合は、そのケアも並行して考えてみてください。"},
+ {id:9,cat:"eat",kw:"地中海式",ev:2,min:5,date:"2026.12.03",
+  title:"地中海式の食事が長寿研究で注目される理由",
+  lead:"野菜・果物・豆・全粒穀物・魚・オリーブオイルを中心とする地中海式の食事は、心血管疾患のリスク低下との関連が多くの研究で報告されています。日本食にも共通点が多く、味噌汁や焼き魚、煮物といった献立は、そのまま応用しやすい組み合わせです。",
+  points:["肉の頻度を少し減らし、魚と豆類の出番を増やすのが第一歩です。","加工食品や甘い飲み物を減らすことも、食事パターン全体の質を上げます。","「完璧な地中海式」より、続けられる和食アレンジが現実的です。"],
+  note:"食事パターンの研究は観察研究が多く、因果関係の断定には注意が必要です。持病のある方は主治医の指導を優先してください。"},
+ {id:10,cat:"supp",kw:"若返り成分",ev:1,min:7,date:"2026.12.02",
+  title:"NMNなど「若返り成分」はどこまで分かっている？",
+  lead:"NMNをはじめとする「若返り」をうたう成分は、動物実験で興味深い結果が報告され、ヒトでの小規模な試験も始まっています。ただし、老化そのものを遅らせる効果がヒトで確立したとは言えず、長期の安全性データも限られています。話題と根拠を分けて見ることが大切です。",
+  points:["動物で効いた結果が、そのままヒトに当てはまるとは限りません。","「個人の感想」と比較試験の結果は、重みがまったく違います。","高額な製品ほど、根拠の強さ（初期／有望／確立）を確認しましょう。"],
+  note:"服薬中の方や持病のある方は、サプリメントの開始前に必ず主治医や薬剤師に相談してください。"},
+ {id:11,cat:"move",kw:"座りすぎ対策",ev:2,min:4,date:"2026.12.01",
+  title:"座りっぱなしを30分ごとに中断する小さな工夫",
+  lead:"長時間座り続けることは、運動習慣がある人でも代謝や血管への悪影響が報告されています。30分ごとに立ち上がって数分歩くような「中断」が、血糖や血圧の面で良い影響を持つ可能性が示されています。タイマーや飲み物の補給を合図にするのが続けやすい方法です。",
+  points:["立ち上がって水を飲む、窓を開けるなど、ついで動作に組み込みます。","テレビのCMや番組の区切りを、立ち上がる合図にできます。","家事や買い物など、日常の活動量全体を増やす視点も大切です。"],
+  note:"膝や腰に痛みがある方は、立つ回数より姿勢の変更から始め、無理のない範囲で調整してください。"},
+ {id:12,cat:"sleep",kw:"朝の光",ev:3,min:5,date:"2026.11.30",
+  title:"朝の光を浴びると夜眠れる理由。体内時計を整える1日の過ごし方",
+  lead:"体内時計は24時間より少し長い周期で回っており、毎朝の光でリセットされています。起床後に明るい光を浴びると、夜に眠気を促すホルモンの分泌タイミングも整いやすくなります。朝食と軽い活動を組み合わせると、リズムはさらに安定します。",
+  points:["起きたらカーテンを開け、できれば外に出て光を浴びましょう。","休日の寝だめは2時間以内にとどめると、月曜のつらさが減ります。","夕方以降は強い光を避け、照明を少し落とすと眠りに入りやすくなります。"],
+  note:"季節によって気分の落ち込みが強い方は、光の使い方も含め医療機関に相談してみてください。"},
+ {id:13,cat:"eat",kw:"食べる順番",ev:2,min:4,date:"2026.11.29",
+  title:"食べる順番で血糖値の上がり方は変わる？野菜から食べる習慣",
+  lead:"野菜やたんぱく質を先に食べ、炭水化物を後にする「食べる順番」は、食後血糖の上昇を緩やかにする可能性が小規模な研究で示されています。劇的な効果を期待するものではありませんが、食事内容を変えずに始められる手軽さが魅力です。",
+  points:["サラダや味噌汁、主菜から食べ始め、ご飯は後半に回します。","よく噛んでゆっくり食べること自体も、血糖の上昇を緩やかにします。","甘い飲み物を食事と一緒に大量にとらないことも大切です。"],
+  note:"糖尿病の治療中の方は、食事療法の変更について主治医と相談してください。低血糖のリスクがある薬を使っている場合は特に注意が必要です。"},
+ {id:14,cat:"skin",kw:"保湿の基本",ev:2,min:4,date:"2026.11.28",
+  title:"保湿とバリア機能。乾燥がシワを目立たせる仕組み",
+  lead:"肌の最外層が乾燥すると、キメが乱れて小ジワが目立ち、刺激にも弱くなります。保湿は見た目の改善だけでなく、バリア機能を守る基本ケアです。高価な成分より、洗いすぎないことと、入浴後すぐに保湿する習慣が効きます。",
+  points:["洗顔はぬるま湯で短時間に。熱いお湯と強い摩擦は乾燥を招きます。","入浴後数分以内に、化粧水やクリームで水分を閉じ込めます。","室内の湿度を保つことも、肌と喉の両方に役立ちます。"],
+  note:"かゆみや赤みが続く場合は、自己流のケアを続けず皮膚科を受診してください。"},
+ {id:15,cat:"brain",kw:"学び直し",ev:2,min:5,date:"2026.11.27",
+  title:"新しいことを学ぶ習慣と脳の可塑性",
+  lead:"脳は年齢を重ねても、新しい経験に応じてつながりを変える力（可塑性）を持ち続けます。楽器や語学、写真など「少し難しい」学びに取り組むことが、認知機能の維持に役立つ可能性が報告されています。大切なのは、受け身でなく自分で考え、手を動かすことです。",
+  points:["上達が目に見える趣味は、続けるモチベーションになります。","人と一緒に学ぶと、会話という刺激も同時に得られます。","睡眠と運動は、学んだことを定着させる土台になります。"],
+  note:"物忘れが急に増えた、日常生活に支障が出てきたと感じたら、早めに医療機関で相談してください。"},
+ {id:16,cat:"supp",kw:"ビタミンD",ev:2,min:5,date:"2026.11.26",
+  title:"ビタミンDサプリは誰に必要？不足しやすい人の見分け方",
+  lead:"ビタミンDは骨の健康に欠かせない栄養素で、日光を浴びる機会が少ない人や、魚をあまり食べない人では不足しやすいとされています。一方で、不足していない人が多量にとっても、さらなる効果は期待しにくいことが研究で示されています。",
+  points:["屋外に出る機会が少ない方、高齢の方は不足のリスクが高めです。","鮭やサバなどの魚、きのこ類が食事からの主な供給源です。","気になる場合は、血液検査で状態を確認してから判断するのが確実です。"],
+  note:"脂溶性ビタミンのため、過剰摂取は高カルシウム血症などの原因になります。自己判断で高用量を続けないでください。"}
+];
+var EV_LABEL = {3:"確立",2:"有望",1:"初期"};
+
+var state = {cat:"all", ev:0, query:"", followed:{}};
+
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+function evBadge(ev){return '<span class="ev e'+ev+'">根拠 <b>'+EV_LABEL[ev]+'</b></span>';}
+function articleHTML(a){
+  var c = catOf(a.cat);
+  return '<button class="article" data-open="'+a.id+'" style="--c:'+c.color+'">'
+    + '<span class="thumb">'+thumbSVG(a.cat,a.kw,a.id)+'</span>'
+    + '<span><span class="cat">'+c.label+'</span>'
+    + '<h3>'+esc(a.title)+'</h3>'
+    + '<span class="meta">'+evBadge(a.ev)+'<span>'+a.min+'分</span><span>'+a.date+'</span></span></span></button>';
+}
+
+/* nav */
+var nav = document.getElementById("catNav");
+nav.innerHTML = CATS.map(function(c){
+  return '<button data-cat="'+c.id+'" style="--c:'+c.color+'" aria-current="'+(c.id==="all")+'">'+c.label+'</button>';
+}).join("");
+document.getElementById("footCats").innerHTML = CATS.slice(1).map(function(c){
+  return '<li><button data-cat="'+c.id+'">'+c.label+'</button></li>';
+}).join("");
+
+/* evidence filter */
+var evBox = document.getElementById("evFilters");
+[0,3,2,1].forEach(function(ev){
+  var b=document.createElement("button");
+  b.className="chip"; b.textContent = ev===0 ? "すべて" : EV_LABEL[ev];
+  b.setAttribute("aria-pressed", ev===0 ? "true":"false");
+  b.addEventListener("click",function(){
+    state.ev=ev;
+    evBox.querySelectorAll(".chip").forEach(function(x){x.setAttribute("aria-pressed","false");});
+    b.setAttribute("aria-pressed","true");
+    renderList();
+  });
+  evBox.appendChild(b);
+});
+
+/* follow chips */
+var followBox=document.getElementById("followChips");
+CATS.slice(1).forEach(function(c){
+  var b=document.createElement("button");
+  b.className="chip"; b.textContent=c.label; b.style.setProperty("--c",c.color);
+  b.setAttribute("aria-pressed","false");
+  b.addEventListener("click",function(){
+    state.followed[c.id]=!state.followed[c.id];
+    b.setAttribute("aria-pressed", state.followed[c.id]?"true":"false");
+    var names=CATS.slice(1).filter(function(x){return state.followed[x.id];}).map(function(x){return x.label;});
+    document.getElementById("followNote").textContent = names.length
+      ? "フォロー中："+names.join("・")+"（この試作では選択は保存されません）"
+      : "";
+  });
+  followBox.appendChild(b);
+});
+
+/* ranking */
+document.getElementById("ranking").innerHTML = ARTICLES.filter(function(a){return a.rank;})
+  .sort(function(a,b){return a.rank-b.rank;})
+  .map(function(a){
+    return '<button class="rank-item" data-open="'+a.id+'"><span class="rank-num">'+a.rank+'</span>'
+      +'<span class="thumb">'+thumbSVG(a.cat,a.kw,"r"+a.id)+'</span><h3>'+esc(a.title)+'</h3></button>';
+  }).join("");
+
+function filtered(){
+  return ARTICLES.filter(function(a){
+    if(state.cat!=="all" && a.cat!==state.cat) return false;
+    if(state.ev && a.ev!==state.ev) return false;
+    if(state.query && (a.title+a.kw+catOf(a.cat).label).indexOf(state.query)<0) return false;
+    return true;
+  });
+}
+function renderList(){
+  var list=filtered();
+  document.getElementById("articleList").innerHTML=list.map(articleHTML).join("");
+  document.getElementById("emptyState").hidden=list.length>0;
+  var c=catOf(state.cat);
+  document.getElementById("listTitle").textContent =
+    state.query ? "「"+state.query+"」の検索結果" :
+    state.cat==="all" ? "新着記事" : c.label+"の記事";
+  document.getElementById("countNote").textContent=list.length+"本の記事";
+  bindOpenButtons(document.getElementById("articleList"));
+}
+function setCategory(id, scroll){
+  state.cat=id;
+  var c=catOf(id);
+  nav.querySelectorAll("button").forEach(function(b){
+    b.setAttribute("aria-current", b.dataset.cat===id ? "true":"false");
+  });
+  document.getElementById("heroArt").innerHTML=heroSVG(id);
+  document.getElementById("heroTitle").textContent=c.hero;
+  document.getElementById("heroSub").textContent=c.sub;
+  document.getElementById("heroTag").textContent = id==="all" ? "老化予防" : "テーマ";
+  showHome();
+  renderList();
+  if(scroll) window.scrollTo({top:0,behavior:"smooth"});
+}
+document.addEventListener("click",function(e){
+  var catBtn=e.target.closest("[data-cat]");
+  if(catBtn){ setCategory(catBtn.dataset.cat,true); }
+});
+
+/* detail view */
+function showHome(){
+  document.getElementById("detail").classList.remove("open");
+  document.getElementById("homeView").style.display="";
+}
+function openArticle(id){
+  var a=null;
+  ARTICLES.forEach(function(x){if(x.id===id)a=x;});
+  if(!a)return;
+  var c=catOf(a.cat);
+  document.getElementById("detailContent").innerHTML =
+    '<div class="detail-cat" style="--c:'+c.color+'">'+c.label+'</div>'
+    + '<h1>'+esc(a.title)+'</h1>'
+    + '<div class="meta">'+evBadge(a.ev)+'<span>読む時間 '+a.min+'分</span><span>'+a.date+'</span></div>'
+    + '<div class="detail-hero">'+thumbSVG(a.cat,a.kw,"d"+a.id)+'</div>'
+    + '<div class="detail-body">'
+    + '<h2>まず結論</h2><p>'+esc(a.lead)+'</p>'
+    + '<h2>押さえたいポイント</h2><div class="points"><ul>'
+    + a.points.map(function(p){return "<li>"+esc(p)+"</li>";}).join("")
+    + '</ul></div>'
+    + '<h2>気をつけたいこと</h2><div class="caution">'+esc(a.note)+'</div>'
+    + '</div>';
+  var rel=ARTICLES.filter(function(x){return x.id!==a.id && x.cat===a.cat;})
+    .concat(ARTICLES.filter(function(x){return x.id!==a.id && x.cat!==a.cat;}))
+    .slice(0,3);
+  document.getElementById("relatedList").innerHTML=rel.map(articleHTML).join("");
+  bindOpenButtons(document.getElementById("relatedList"));
+  document.getElementById("homeView").style.display="none";
+  document.getElementById("detail").classList.add("open");
+  window.scrollTo(0,0);
+}
+function bindOpenButtons(root){
+  root.querySelectorAll("[data-open]").forEach(function(b){
+    b.addEventListener("click",function(){openArticle(parseInt(b.dataset.open,10));});
+  });
+}
+bindOpenButtons(document.getElementById("ranking"));
+document.getElementById("backBtn").addEventListener("click",function(){
+  showHome(); window.scrollTo(0,0);
+});
+document.getElementById("logoBtn").addEventListener("click",function(){
+  state.query=""; document.getElementById("searchInput").value="";
+  setCategory("all",true);
+});
+document.getElementById("newsBtn").addEventListener("click",function(){
+  showHome();
+  document.getElementById("followBox").scrollIntoView({behavior:"smooth",block:"center"});
+});
+
+/* search */
+var searchBar=document.getElementById("searchBar");
+document.getElementById("searchBtn").addEventListener("click",function(){
+  var open=searchBar.classList.toggle("open");
+  this.setAttribute("aria-expanded",open?"true":"false");
+  if(open) document.getElementById("searchInput").focus();
+});
+document.getElementById("searchForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  state.query=document.getElementById("searchInput").value.trim();
+  showHome(); renderList();
+  document.getElementById("articleList").scrollIntoView({behavior:"smooth"});
+});
+document.getElementById("resetBtn").addEventListener("click",function(){
+  state.ev=0; state.query=""; document.getElementById("searchInput").value="";
+  evBox.querySelectorAll(".chip").forEach(function(x,i){x.setAttribute("aria-pressed",i===0?"true":"false");});
+  setCategory("all",false);
+});
+
+setCategory("all",false);
+</script>
+</body>
+</html>
