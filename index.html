@@ -136,17 +136,44 @@
   .points li{margin-bottom:12px;font-size:15.5px;line-height:1.8}
   .points ul{margin:0;padding-left:1.2em}
   .caution{border:1.5px solid #f0c36d;background:#fffaf0;border-radius:10px;padding:16px 20px;font-size:14.5px;line-height:1.8;color:#5c4a1f}
+  .sources{background:#f7f8fa;border-radius:10px;padding:16px 20px 10px;margin-top:6px}
+  .sources ul{margin:0;padding-left:1.2em}
+  .sources li{margin-bottom:12px;font-size:14px;line-height:1.75;color:#333;overflow-wrap:anywhere}
+  .sources a{color:#1971c2;text-underline-offset:3px}
+  .sources .checked{color:#666;font-size:13px;margin:2px 0 10px}
   .related{margin-top:48px}
   .related>h2{font-size:18px;font-weight:900;border-bottom:2px solid #111;padding-bottom:9px;margin:0}
+
+  /* ===== Info pages (footer) ===== */
+  #info{display:none;padding-top:20px;padding-bottom:64px}
+  #info.open{display:block}
+  .info-kicker{font-size:13px;font-weight:700;color:#c2255c;margin-top:8px}
+  #info h1{font-size:25px;font-weight:900;line-height:1.45;margin:6px 0 18px}
+  .info-body{max-width:42em}
+  .info-body h2{font-size:18px;font-weight:900;margin:32px 0 10px;padding-bottom:7px;border-bottom:2px solid #111}
+  .info-body p{margin:0 0 14px;font-size:16px;line-height:1.9;color:#262626}
+  .info-body ul{margin:0 0 14px;padding-left:1.2em}
+  .info-body li{margin-bottom:10px;font-size:15.5px;line-height:1.8;color:#262626}
+  .info-level{display:flex;gap:12px;align-items:flex-start;background:#f7f8fa;border-radius:10px;padding:16px 18px;margin-bottom:12px}
+  .info-level .ev{flex:none;margin-top:3px}
+  .info-level p{margin:0;font-size:15px}
+  .info-back-bottom{margin-top:44px;border:1.5px solid #111;border-radius:999px;padding:0 26px;font-weight:700;min-height:48px}
+  .info-nav{margin-top:48px}
+  .info-nav>h2{font-size:17px;font-weight:900;border-bottom:2px solid #111;padding-bottom:9px;margin:0 0 6px}
+  .info-nav button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;font-size:15px;font-weight:700;padding:14px 2px;min-height:52px;border-bottom:1px solid #e8e8e8;color:#222}
+  .info-nav button[aria-current="true"]{color:#c2255c}
+  .info-nav .arr{color:#bbb;font-weight:400}
 
   /* ===== Footer ===== */
   footer{background:#f4f4f1;margin-top:0;padding:44px 0 34px}
   .foot-logo{display:flex;align-items:center;gap:8px;font-weight:900;font-size:18px;margin-bottom:28px}
   .foot-logo .thin{color:#8a8a8a;font-weight:500}
   .foot-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px 20px}
+  .foot-grid .foot-themes{grid-column:1/-1}
+  .foot-grid .foot-themes ul{grid-template-columns:repeat(3,1fr);gap:2px 16px}
   .foot-grid h3{font-size:14px;font-weight:900;margin:0 0 12px}
   .foot-grid ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
-  .foot-grid button,.foot-grid span{font-size:13.5px;color:#444;text-align:left;padding:6px 0;min-height:36px;display:inline-flex;align-items:center}
+  .foot-grid button{font-size:13.5px;color:#444;text-align:left;padding:8px 0;min-height:44px;display:inline-flex;align-items:center;line-height:1.5}
   .foot-grid button:hover{text-decoration:underline}
   .disclaimer{border-top:1px solid #ddd;margin-top:36px;padding-top:18px;font-size:12px;color:#888;line-height:1.8}
   .copyright{font-size:12px;color:#999;margin-top:10px}
@@ -174,7 +201,10 @@
     .article{grid-template-columns:196px 1fr;gap:22px;padding:22px 0}
     .article h3{font-size:18.5px}
     #detail h1{font-size:32px}
-    .foot-grid{grid-template-columns:repeat(4,1fr)}
+    #info h1{font-size:32px}
+    .foot-grid{grid-template-columns:1fr 1.2fr 1.2fr}
+    .foot-grid .foot-themes{grid-column:auto}
+    .foot-grid .foot-themes ul{grid-template-columns:1fr}
   }
   @media (min-width:960px){
     .layout{display:grid;grid-template-columns:minmax(0,1fr) 308px;gap:52px;align-items:start}
@@ -288,6 +318,16 @@
   </section>
 </main>
 
+<main id="info" class="wrap" aria-label="読み方・編集について">
+  <button class="back-btn" data-info-back>← 記事一覧に戻る</button>
+  <div id="infoContent"></div>
+  <button class="info-back-bottom" data-info-back>← 記事一覧に戻る</button>
+  <nav class="info-nav" aria-label="読み方・編集についてのページ一覧">
+    <h2>読み方・編集について</h2>
+    <div id="infoNav"></div>
+  </nav>
+</main>
+
 <footer>
   <div class="wrap">
     <div class="foot-logo">
@@ -295,36 +335,28 @@
       老化予防<span class="thin">ラボ</span>
     </div>
     <div class="foot-grid">
-      <div>
+      <div class="foot-themes">
         <h3>テーマ</h3>
         <ul id="footCats"></ul>
       </div>
       <div>
         <h3>読み方</h3>
         <ul>
-          <li><span>根拠の強さ（確立／有望／初期）</span></li>
-          <li><span>研究の「対象」と「条件」を見る</span></li>
-          <li><span>話題の成分は初期根拠から疑う</span></li>
+          <li><button data-info="evidence">根拠の強さ（確立／有望／初期）</button></li>
+          <li><button data-info="conditions">研究の「対象」と「条件」を見る</button></li>
+          <li><button data-info="hype">話題の成分は初期根拠から疑う</button></li>
         </ul>
       </div>
       <div>
         <h3>編集について</h3>
         <ul>
-          <li><span>編集方針・根拠の付け方</span></li>
-          <li><span>出典の確認について</span></li>
-          <li><span>訂正・更新のお知らせ</span></li>
-        </ul>
-      </div>
-      <div>
-        <h3>老化予防ラボ</h3>
-        <ul>
-          <li><span>運営について</span></li>
-          <li><span>お問い合わせ</span></li>
-          <li><span>プライバシーポリシー</span></li>
+          <li><button data-info="policy">編集方針・根拠の付け方</button></li>
+          <li><button data-info="sources">出典の確認について</button></li>
+          <li><button data-info="corrections">訂正・更新のお知らせ</button></li>
         </ul>
       </div>
     </div>
-    <p class="disclaimer">記事は情報提供を目的としたもので、診断や治療の代わりになるものではありません。持病のある方や服薬中の方は、生活習慣の変更やサプリメントの利用について主治医にご相談ください。</p>
+    <p class="disclaimer">このサイトの記事は一般的な情報提供を目的としたもので、医療の診断・治療の代わりになるものではありません。気になる症状がある場合や、持病のある方・服薬中の方が生活習慣の変更やサプリメントの利用を考える場合は、医師にご相談ください。</p>
     <p class="copyright">© 老化予防ラボ（試作）</p>
   </div>
 </footer>
@@ -390,72 +422,72 @@ function heroSVG(catId){
 var ARTICLES = [
  {id:1,cat:"move",kw:"週150分",ev:3,min:6,date:"2026.12.11",rank:1,
   title:"週150分の有酸素運動で何が変わる？心肺機能と老化の関係",
-  lead:"成人の運動ガイドラインで繰り返し示される目安が「中強度の有酸素運動を週150分」。これは息が弾む程度の早歩きを、1日約22分に分けた量です。心肺機能（最大酸素摂取量）は加齢とともに低下しますが、定期的な有酸素運動でその低下を緩やかにできることが、多くの研究で一致しています。",
+  lead:"WHOのガイドラインでは、成人・高齢者とも中強度の有酸素運動を週150〜300分行うことが勧められています。週150分は、息が弾む程度の早歩きを1日約22分に分けた量です。心肺機能（最大酸素摂取量）は加齢とともに低下しますが、定期的な有酸素運動でその低下を緩やかにできることが、多くの研究で一致しています。",
   points:["早歩き・自転車・水泳など、会話はできるが歌えない程度の強さが目安です。","10分単位の積み重ねでも効果が期待でき、まとまった時間がなくても始められます。","筋トレと組み合わせると、筋力と心肺機能の両方を守りやすくなります。"],
   note:"運動習慣のない方や持病のある方は、いきなり目標量を目指さず、短い時間から少しずつ増やしてください。胸の痛みや強い息切れがある場合は運動を中止し、受診を検討してください。"},
- {id:2,cat:"sleep",kw:"7時間前後",ev:3,min:5,date:"2026.12.10",rank:3,
-  title:"睡眠時間は7時間前後が目安？短すぎても長すぎても増えるリスク",
-  lead:"大規模な追跡研究では、睡眠時間が短い人だけでなく、長すぎる人でも生活習慣病や死亡のリスクが高い傾向が報告されています。多くの研究でリスクが最も低く見えるのは、およそ7時間前後です。ただし「長く寝る」こと自体が原因とは限らず、体調不良のサインである可能性も指摘されています。",
+ {id:2,cat:"sleep",kw:"6時間以上",ev:3,min:5,date:"2026.12.10",rank:3,
+  title:"睡眠時間の目安は？日本のガイドでは成人「6時間以上」",
+  lead:"厚生労働省の「健康づくりのための睡眠ガイド2023」では、成人は6時間以上を目安に必要な睡眠時間を確保し、おおよそ6〜8時間が適正とされています。必要な時間には個人差があり、日中の眠気や睡眠休養感もあわせて見ることが大切です。長く寝ることが体調不良のサインである場合もあります。",
   points:["まずは起床時刻をそろえ、睡眠のリズムを安定させることが先決です。","日中の強い眠気がある場合は、時間だけでなく睡眠の質（無呼吸など）も疑います。","昼寝は短時間（20〜30分程度）にとどめると夜の眠りを妨げにくくなります。"],
   note:"いびきや睡眠中の呼吸停止を指摘された方、眠気が日常生活に支障をきたす方は、睡眠外来などへの相談をおすすめします。"},
- {id:3,cat:"eat",kw:"たんぱく質",ev:3,min:6,date:"2026.12.09",rank:2,
-  title:"たんぱく質は「量」より「分け方」。筋肉を守る食事の組み立て",
-  lead:"加齢とともに筋肉は減りやすくなり、同じ量のたんぱく質でも筋肉の合成反応が鈍くなることが知られています。そのため高齢期ほど、1日の総量を確保しつつ、朝・昼・夜に分けてとることが勧められます。朝食がパンとコーヒーだけ、という方はまず朝に一品足すところからです。",
+ {id:3,cat:"eat",kw:"たんぱく質",ev:2,min:6,date:"2026.12.09",rank:2,
+  title:"たんぱく質はまず総量を確保し、朝にも分ける。筋肉を守る食事の組み立て",
+  lead:"加齢とともに筋肉は減りやすくなります。欧州の臨床栄養ガイドライン（ESPEN）では、高齢者は少なくとも体重1kgあたり1日1gのたんぱく質が目安とされています。1日の総量を確保することがまず大切で、朝・昼・夜に分ける工夫は有望ですが、長期的な筋肉量への効果は研究結果が一致していません。朝食がパンとコーヒーだけ、という方はまず朝に一品足すところからです。",
   points:["卵・ヨーグルト・納豆・魚・肉など、毎食「手のひら1つ分」のたんぱく源を意識します。","運動した日は、運動後の食事でもたんぱく質をしっかりとりましょう。","腎臓の病気がある方は、たんぱく質量の調整が必要な場合があります。"],
   note:"プロテイン製品は食事で不足する分の補助として位置づけ、食事そのものを置き換え続けないようにしましょう。"},
  {id:4,cat:"skin",kw:"紫外線対策",ev:3,min:5,date:"2026.12.08",rank:5,
   title:"紫外線は肌老化の最大要因？日焼け止めの正しい使い方",
   lead:"シワやたるみ、シミといった肌の見た目の老化は、加齢そのものより長年浴びてきた紫外線の影響が大きいとされています。日焼け止めを日常的に使うことで肌老化の進行が緩やかになることは、比較試験でも示されています。大切なのは、量と塗り直しです。",
-  points:["顔全体でパール粒2つ分が目安。少なすぎると表示通りの効果が得られません。","汗をかいたり屋外に長くいる日は、2〜3時間ごとの塗り直しを意識します。","帽子や日傘、長袖との併用が最も確実な対策です。"],
+  points:["顔には少なくとも小さじ1杯程度、人差し指と中指の長さ分を伸ばした量が目安とされます。少なすぎると表示通りの効果が得られません。","屋外に長くいる日は約2時間ごと、汗をかいたり泳いだりした後はその都度塗り直します。","帽子や日傘、長袖との併用が最も確実な対策です。"],
   note:"肌に合わない場合は無理に続けず、成分の異なる製品や衣服での対策に切り替えてください。急に大きくなったシミやほくろは皮膚科で確認を。"},
  {id:5,cat:"brain",kw:"つながり",ev:2,min:6,date:"2026.12.07",rank:4,
   title:"人とのつながりが認知機能を守る？孤独と老化の研究",
-  lead:"社会的なつながりの少なさや孤独感は、認知症のリスク上昇と関連することが複数の追跡研究で報告されています。会話や共同作業は脳への刺激になるだけでなく、運動や食事のリズムを保つ助けにもなります。ただし、つながりの「量」より「質」が大切だという指摘もあります。",
+  lead:"2024年のLancet認知症委員会は、社会的孤立を、対処可能な14の認知症リスク要因の一つに挙げています。ただし、交流を増やす介入が認知機能を改善するかについては、研究結果が一致していません。会話や共同作業は脳への刺激になるだけでなく、運動や食事のリズムを保つ助けにもなります。ただし、つながりの「量」より「質」が大切だという指摘もあります。",
   points:["週に一度でも、決まった相手と会う・話す予定があることが支えになります。","趣味の集まりやボランティアなど、役割のある参加が続けやすくなります。","オンラインの交流も、対面が難しい時期の代替として役立ちます。"],
   note:"気分の落ち込みや意欲の低下が続く場合は、孤独の問題として片づけず、医療機関への相談も選択肢に入れてください。"},
  {id:6,cat:"check",kw:"3つの数値",ev:3,min:6,date:"2026.12.06",
   title:"血圧・血糖・脂質。健康診断の数値でまず見るべき3つ",
   lead:"健康診断の結果で老化予防の観点からまず確認したいのは、血圧、血糖（HbA1c）、脂質（LDLコレステロールなど）の3つです。いずれも自覚症状なく血管を傷つけ、心筋梗塞や脳卒中のリスクを高めます。数値そのものより、前年からの変化の向きを見ることが大切です。",
-  points:["家庭血圧は朝と夜に測り、平均値で判断するのが基本です。","HbA1cは過去1〜2か月の血糖の平均を映す指標で、空腹時血糖と合わせて見ます。","基準値を超えた項目は、再検査や受診の目安を結果票で確認しましょう。"],
+  points:["家庭血圧は朝と夜に測り、平均値で判断するのが基本です。","HbA1cは直近数か月の血糖の平均的な状態を映す指標で、空腹時血糖と合わせて見ます。","基準値を超えた項目は、再検査や受診の目安を結果票で確認しましょう。"],
   note:"数値の解釈は年齢や持病によって変わります。自己判断で薬を止めたり、極端な食事制限をしたりしないでください。"},
  {id:7,cat:"move",kw:"週2回の筋トレ",ev:3,min:5,date:"2026.12.05",
   title:"筋トレは週2回から。サルコペニア予防の基本",
-  lead:"加齢に伴う筋肉量と筋力の低下はサルコペニアと呼ばれ、転倒や要介護のリスクにつながります。これを防ぐ中心的な対策が、週2回程度の筋力トレーニングです。自重のスクワットや椅子からの立ち上がりなど、大きな筋肉を使う種目から始められます。",
+  lead:"加齢に伴う筋肉量と筋力の低下はサルコペニアと呼ばれ、転倒や要介護のリスクにつながります。これを防ぐ中心的な対策が筋力トレーニングで、日本の身体活動・運動ガイドでも週2〜3日取り入れることが示されています。自重のスクワットや椅子からの立ち上がりなど、大きな筋肉を使う種目から始められます。",
   points:["太もも・お尻・背中など大きな筋肉を優先すると、日常動作に直結します。","「あと2〜3回で限界」程度の負荷を、無理のない範囲で目指します。","たんぱく質の摂取とセットにすることで、筋肉の維持を助けます。"],
   note:"関節の痛みがある場合は、可動域を小さくしたり種目を変えたりして、痛みのない範囲で行ってください。"},
  {id:8,cat:"sleep",kw:"寝る前スマホ",ev:2,min:4,date:"2026.12.04",
   title:"寝る前のスマホは本当に眠りを妨げる？光と「つい見てしまう」習慣",
   lead:"画面の光が体内時計を遅らせる可能性は指摘されていますが、影響の大きさは使い方次第というのが研究の実情です。むしろ問題になりやすいのは、動画やSNSで就寝時刻そのものが後ろ倒しになること。対策は「禁止」より「終わりの仕組みづくり」が現実的です。",
-  points:["充電場所を寝室の外にするなど、物理的に離れる工夫が効きます。","夜間モードや画面の明るさ調整で、光の影響はある程度抑えられます。","寝る前の30分は、読書やストレッチなど別の習慣に置き換えましょう。"],
+  points:["充電場所を寝室の外にするなど、物理的に離れる工夫が効きます。","夜間モードや画面の明るさ調整で、光の影響はある程度抑えられます。","寝る前の30分は、読書やストレッチなど別の習慣に置き換えましょう。なお研究の多くは若年層中心で、因果関係までは確定していません。"],
   note:"スマホを手放せない背景に不安やストレスがある場合は、そのケアも並行して考えてみてください。"},
  {id:9,cat:"eat",kw:"地中海式",ev:2,min:5,date:"2026.12.03",
   title:"地中海式の食事が長寿研究で注目される理由",
-  lead:"野菜・果物・豆・全粒穀物・魚・オリーブオイルを中心とする地中海式の食事は、心血管疾患のリスク低下との関連が多くの研究で報告されています。日本食にも共通点が多く、味噌汁や焼き魚、煮物といった献立は、そのまま応用しやすい組み合わせです。",
+  lead:"野菜・果物・豆・全粒穀物・魚・オリーブオイルを中心とする地中海式の食事は、心血管疾患のリスク低下との関連が多くの研究で報告されています。一方、Cochraneの系統的レビューでは、臨床的な出来事への効果にはまだ不確かさが残るとされています。日本食にも共通点が多く、味噌汁や焼き魚、煮物といった献立は、そのまま応用しやすい組み合わせです。",
   points:["肉の頻度を少し減らし、魚と豆類の出番を増やすのが第一歩です。","加工食品や甘い飲み物を減らすことも、食事パターン全体の質を上げます。","「完璧な地中海式」より、続けられる和食アレンジが現実的です。"],
   note:"食事パターンの研究は観察研究が多く、因果関係の断定には注意が必要です。持病のある方は主治医の指導を優先してください。"},
  {id:10,cat:"supp",kw:"若返り成分",ev:1,min:7,date:"2026.12.02",
   title:"NMNなど「若返り成分」はどこまで分かっている？",
-  lead:"NMNをはじめとする「若返り」をうたう成分は、動物実験で興味深い結果が報告され、ヒトでの小規模な試験も始まっています。ただし、老化そのものを遅らせる効果がヒトで確立したとは言えず、長期の安全性データも限られています。話題と根拠を分けて見ることが大切です。",
+  lead:"NMNをはじめとする「若返り」をうたう成分は、動物実験で興味深い結果が報告され、ヒトでの小規模な試験も始まっています。2024年の系統的レビューでは、ヒトのランダム化試験10件・計437人、期間は4〜12週間と短く、身体機能の改善は統計的に有意とは言えませんでした。老化そのものを遅らせる効果がヒトで確立したとは言えず、長期の安全性データも限られています。話題と根拠を分けて見ることが大切です。",
   points:["動物で効いた結果が、そのままヒトに当てはまるとは限りません。","「個人の感想」と比較試験の結果は、重みがまったく違います。","高額な製品ほど、根拠の強さ（初期／有望／確立）を確認しましょう。"],
   note:"服薬中の方や持病のある方は、サプリメントの開始前に必ず主治医や薬剤師に相談してください。"},
  {id:11,cat:"move",kw:"座りすぎ対策",ev:2,min:4,date:"2026.12.01",
   title:"座りっぱなしを30分ごとに中断する小さな工夫",
-  lead:"長時間座り続けることは、運動習慣がある人でも代謝や血管への悪影響が報告されています。30分ごとに立ち上がって数分歩くような「中断」が、血糖や血圧の面で良い影響を持つ可能性が示されています。タイマーや飲み物の補給を合図にするのが続けやすい方法です。",
+  lead:"長時間座り続けることは、運動習慣がある人でも代謝や血管への悪影響が報告されています。米国糖尿病協会の2026年版ガイドラインでは、糖尿病のある人やそのリスクのある人に対し、長く座り続ける時間を少なくとも30分ごとに中断することが勧められています。一般の人でも、立ち上がって数分歩く「中断」が血糖などの面で役立つ可能性があります。タイマーや飲み物の補給を合図にするのが続けやすい方法です。",
   points:["立ち上がって水を飲む、窓を開けるなど、ついで動作に組み込みます。","テレビのCMや番組の区切りを、立ち上がる合図にできます。","家事や買い物など、日常の活動量全体を増やす視点も大切です。"],
   note:"膝や腰に痛みがある方は、立つ回数より姿勢の変更から始め、無理のない範囲で調整してください。"},
  {id:12,cat:"sleep",kw:"朝の光",ev:3,min:5,date:"2026.11.30",
   title:"朝の光を浴びると夜眠れる理由。体内時計を整える1日の過ごし方",
   lead:"体内時計は24時間より少し長い周期で回っており、毎朝の光でリセットされています。起床後に明るい光を浴びると、夜に眠気を促すホルモンの分泌タイミングも整いやすくなります。朝食と軽い活動を組み合わせると、リズムはさらに安定します。",
-  points:["起きたらカーテンを開け、できれば外に出て光を浴びましょう。","休日の寝だめは2時間以内にとどめると、月曜のつらさが減ります。","夕方以降は強い光を避け、照明を少し落とすと眠りに入りやすくなります。"],
+  points:["起きたらカーテンを開け、できれば外に出て光を浴びましょう。","休日の寝だめは2時間以内にとどめると、月曜のつらさが減ります。","夕方以降は強い光を避け、照明を少し落とすと眠りに入りやすくなります。太陽を直接見ないようにしてください。"],
   note:"季節によって気分の落ち込みが強い方は、光の使い方も含め医療機関に相談してみてください。"},
  {id:13,cat:"eat",kw:"食べる順番",ev:2,min:4,date:"2026.11.29",
   title:"食べる順番で血糖値の上がり方は変わる？野菜から食べる習慣",
-  lead:"野菜やたんぱく質を先に食べ、炭水化物を後にする「食べる順番」は、食後血糖の上昇を緩やかにする可能性が小規模な研究で示されています。劇的な効果を期待するものではありませんが、食事内容を変えずに始められる手軽さが魅力です。",
+  lead:"野菜やたんぱく質を先に食べ、炭水化物を後にする「食べる順番」は、食後血糖の上昇を緩やかにする可能性が示されています。ただし健康な成人を対象とした2026年の系統的レビューでも、対象は6研究・計107人と少なく、長期的なHbA1cへの効果はまだはっきりしていません。劇的な効果を期待するものではありませんが、食事内容を変えずに始められる手軽さが魅力です。",
   points:["サラダや味噌汁、主菜から食べ始め、ご飯は後半に回します。","よく噛んでゆっくり食べること自体も、血糖の上昇を緩やかにします。","甘い飲み物を食事と一緒に大量にとらないことも大切です。"],
   note:"糖尿病の治療中の方は、食事療法の変更について主治医と相談してください。低血糖のリスクがある薬を使っている場合は特に注意が必要です。"},
  {id:14,cat:"skin",kw:"保湿の基本",ev:2,min:4,date:"2026.11.28",
   title:"保湿とバリア機能。乾燥がシワを目立たせる仕組み",
-  lead:"肌の最外層が乾燥すると、キメが乱れて小ジワが目立ち、刺激にも弱くなります。保湿は見た目の改善だけでなく、バリア機能を守る基本ケアです。高価な成分より、洗いすぎないことと、入浴後すぐに保湿する習慣が効きます。",
+  lead:"肌の最外層が乾燥すると、キメが乱れて小ジワが目立ち、刺激にも弱くなります。保湿は見た目の改善だけでなく、バリア機能を守る基本ケアです。系統的レビューでは乾燥の改善が示されていますが、研究方法のばらつきが大きく、製品同士の優劣までははっきりしていません。高価な成分より、洗いすぎないことと、入浴後すぐに保湿する習慣が効きます。",
   points:["洗顔はぬるま湯で短時間に。熱いお湯と強い摩擦は乾燥を招きます。","入浴後数分以内に、化粧水やクリームで水分を閉じ込めます。","室内の湿度を保つことも、肌と喉の両方に役立ちます。"],
   note:"かゆみや赤みが続く場合は、自己流のケアを続けず皮膚科を受診してください。"},
  {id:15,cat:"brain",kw:"学び直し",ev:2,min:5,date:"2026.11.27",
@@ -465,11 +497,151 @@ var ARTICLES = [
   note:"物忘れが急に増えた、日常生活に支障が出てきたと感じたら、早めに医療機関で相談してください。"},
  {id:16,cat:"supp",kw:"ビタミンD",ev:2,min:5,date:"2026.11.26",
   title:"ビタミンDサプリは誰に必要？不足しやすい人の見分け方",
-  lead:"ビタミンDは骨の健康に欠かせない栄養素で、日光を浴びる機会が少ない人や、魚をあまり食べない人では不足しやすいとされています。一方で、不足していない人が多量にとっても、さらなる効果は期待しにくいことが研究で示されています。",
-  points:["屋外に出る機会が少ない方、高齢の方は不足のリスクが高めです。","鮭やサバなどの魚、きのこ類が食事からの主な供給源です。","気になる場合は、血液検査で状態を確認してから判断するのが確実です。"],
+  lead:"ビタミンDは骨の健康に欠かせない栄養素です。2024年の米国内分泌学会ガイドラインでは、健康な75歳未満の成人は、推奨量を超えるサプリメント摂取は勧められていません。一方、75歳以上では、死亡リスクを下げる可能性から摂取が提案されています。健康な人を対象とした一律の血液検査も勧められていません。",
+  points:["屋外に出る機会が少ない方、高齢の方は不足のリスクが高めです。","鮭やサバなどの魚、きのこ類が食事からの主な供給源です。","骨粗鬆症など検査や治療の適応がある場合は別です。気になる場合は、自己判断で高用量を始めず、医師に相談してください。"],
   note:"脂溶性ビタミンのため、過剰摂取は高カルシウム血症などの原因になります。自己判断で高用量を続けないでください。"}
 ];
+
+/* 出典：2026年12月12日に確認。文章は各資料を要約・言い換えたオリジナルです */
+var SOURCES = {
+ 1:[{name:"世界保健機関（WHO）「身体活動と座位行動に関するガイドライン」（British Journal of Sports Medicine掲載）",year:2020,url:"https://pubmed.ncbi.nlm.nih.gov/33239350/?dopt=Abstract"},
+    {name:"厚生労働省「健康づくりのための身体活動・運動ガイド2023」",year:2023,url:"https://www.mhlw.go.jp/content/001204942.pdf"}],
+ 2:[{name:"厚生労働省「健康づくりのための睡眠ガイド2023」",year:2023,url:"https://www.mhlw.go.jp/content/001305530.pdf"},
+    {name:"米国睡眠医学会・睡眠研究学会 共同声明「健康な成人の推奨睡眠時間」（Sleep誌）",year:2015,url:"https://pmc.ncbi.nlm.nih.gov:443/articles/PMC4434546/"}],
+ 3:[{name:"欧州臨床栄養代謝学会（ESPEN）実践ガイドライン「高齢者の臨床栄養と水分補給」（Clinical Nutrition誌）",year:2022},
+    {name:"たんぱく質の量と食事配分に関する総説（Frontiers in Nutrition誌）",year:2024,url:"https://www.frontiersin.org/journals/nutrition/articles/10.3389/fnut.2024.1388986/full"}],
+ 4:[{name:"Hughesら「日焼け止めと肌老化の予防：ランダム化試験」（Annals of Internal Medicine誌）",year:2013},
+    {name:"米国皮膚科学会の日焼け止めの使い方に関する案内（カリフォルニア大学による紹介）",year:2024,url:"https://ucnet.universityofcalifornia.edu/employee-news/a-ucla-doctor-shares-skin-friendly-sunscreen-tips/"}],
+ 5:[{name:"Lancet認知症委員会「認知症の予防・介入・ケア：2024年報告」（The Lancet誌）",year:2024}],
+ 6:[{name:"米国心臓協会「Life's Essential 8」大統領勧告（Circulation誌）",year:2022,url:"https://newsroom.heart.org/news/american-heart-association-adds-sleep-to-cardiovascular-health-checklist?print=1"},
+    {name:"厚生労働省「標準的な健診・保健指導プログラム」令和6年度版",year:2024}],
+ 7:[{name:"欧州サルコペニアワーキンググループ（EWGSOP2）改訂コンセンサス（Age and Ageing誌）",year:2019},
+    {name:"厚生労働省「健康づくりのための身体活動・運動ガイド2023」",year:2023,url:"https://www.mhlw.go.jp/content/001204942.pdf"}],
+ 8:[{name:"Brautschら「青年期後期・若年成人におけるデジタルメディア使用と睡眠：系統的レビュー」（Sleep Medicine Reviews誌）",year:2023},
+    {name:"Exelmans & Van den Bulck「成人の就寝時携帯電話使用と睡眠」（Social Science & Medicine誌）",year:2016}],
+ 9:[{name:"PREDIMED研究「地中海式食事による心血管疾患の一次予防」（New England Journal of Medicine誌）",year:2018},
+    {name:"Cochrane系統的レビュー「心血管疾患の一次・二次予防における地中海式食事」",year:2019,url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC6414510/"}],
+ 10:[{name:"Wenら「NMNと身体機能：ランダム化比較試験の系統的レビュー」（Cureus誌）",year:2024,url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC11365583/"},
+     {name:"NMNの糖・脂質代謝への効果に関する系統的レビューとメタ解析（Critical Reviews in Food Science and Nutrition誌）",year:2024,url:"https://www.tandfonline.com/doi/abs/10.1080/10408398.2024.2387324"}],
+ 11:[{name:"米国糖尿病協会「糖尿病診療標準2026」身体活動の項（Diabetes Care誌）",year:2026,url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC12690188/"},
+     {name:"世界保健機関（WHO）「身体活動と座位行動に関するガイドライン」",year:2020,url:"https://pubmed.ncbi.nlm.nih.gov/33239350/?dopt=Abstract"}],
+ 12:[{name:"Brownら「健康な成人の日中・夕方・夜間の室内光に関する推奨」（PLOS Biology誌）",year:2022},
+     {name:"厚生労働省「健康づくりのための睡眠ガイド2023」",year:2023,url:"https://www.mhlw.go.jp/content/001305530.pdf"}],
+ 13:[{name:"健康な成人における食事順序と血糖反応の系統的レビュー（Clinical Nutrition Research誌）",year:2026,url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC13007804/"}],
+ 14:[{name:"高齢者の皮膚の健全性維持に関する系統的レビュー（International Journal of Nursing Studies誌）",year:2020,url:"https://pubmed.ncbi.nlm.nih.gov/31945604/"},
+     {name:"Cochrane系統的レビュー「高齢者の皮膚の健全性を保つ衛生・保湿介入」",year:2020}],
+ 15:[{name:"Parkら「持続的な取り組みが中高年の認知機能に与える影響：Synapse Project」（Psychological Science誌）",year:2014,url:"https://pubmed.ncbi.nlm.nih.gov/24214244/"}],
+ 16:[{name:"米国内分泌学会 臨床実践ガイドライン「疾患予防のためのビタミンD」（Journal of Clinical Endocrinology & Metabolism誌）",year:2024,url:"https://support.endocrine.org/news-and-advocacy/news-room/2024/endocrine-society-recommends-healthy-adults-take-the-recommended-daily-allowance-of-vitamin-d"}]
+};
+
 var EV_LABEL = {3:"確立",2:"有望",1:"初期"};
+
+/* footer info pages: original text written for this site */
+var INFO = [
+ {id:"evidence", group:"読み方", title:"根拠の強さ（確立／有望／初期）",
+  body:`<p>記事についている「根拠」の表示は、効果の大きさではなく、その内容がどれくらい確かめられているかを示す目印です。話題になっていることと、確かめられていることは別ものなので、まずこの表示を見てから本文を読むのがおすすめです。</p>
+  <div class="info-level"><span class="ev e3">根拠 <b>確立</b></span><p>複数の質の高い研究で結果がそろい、公的なガイドラインなどにも取り入れられている内容です。生活の土台として取り入れる価値が高いものが中心です。</p></div>
+  <div class="info-level"><span class="ev e2">根拠 <b>有望</b></span><p>良い結果を示す研究が増えているものの、対象や条件によって差があったり、まだ研究の数が足りなかったりして、断定まではできない内容です。</p></div>
+  <div class="info-level"><span class="ev e1">根拠 <b>初期</b></span><p>動物実験や、少人数・短期間の研究が中心の段階です。将来有望かどうかは分からず、現時点では「様子を見る」ための情報として読んでください。</p></div>
+  <h2>読み分け方</h2>
+  <ul>
+    <li><b>確立</b>の内容は、睡眠・運動・食事などの基本として、無理のない範囲で日常に組み込む候補になります。</li>
+    <li><b>有望</b>の内容は、試す場合でも、研究の対象や条件が自分に当てはまるかを確認し、負担や費用と見比べて判断してください。</li>
+    <li><b>初期</b>の内容は、商品を買ったり高額な方法を始めたりする理由にはせず、今後の研究の進展を待つのが無難です。</li>
+  </ul>
+  <h2>気をつけたいこと</h2>
+  <p>根拠が「確立」であっても、すべての人に同じ効果が保証されるわけではありません。年齢や持病、服薬の状況によって適した方法は変わります。逆に「初期」は、効果がないと決まったという意味でもありません。研究が進めば評価が変わることがあります。</p>`},
+ {id:"conditions", group:"読み方", title:"研究の「対象」と「条件」を見る",
+  body:`<p>「研究で効果が示された」と聞いても、その結果がそのまま自分に当てはまるとは限りません。誰を対象に、どんな条件で行われた研究なのかを確認するだけで、情報の受け取り方は大きく変わります。</p>
+  <h2>確認したい4つの点</h2>
+  <ul>
+    <li><b>対象</b>：年齢、性別、健康状態は自分と近いか。若いアスリートや特定の病気の患者さんを対象にした結果は、そのまま一般の人に広げられません。</li>
+    <li><b>人数と期間</b>：少人数・短期間の研究は、偶然の結果に左右されやすくなります。長期間、大人数を追跡した研究ほど信頼度は上がります。</li>
+    <li><b>量と頻度</b>：運動の強さや時間、成分の摂取量など、研究で使われた条件と、実際に自分が続けられる条件が合っているかを見ます。</li>
+    <li><b>比べた相手</b>：何もしない場合と比べたのか、別の方法と比べたのかで、結果の意味は変わります。</li>
+  </ul>
+  <h2>当てはめるときの注意</h2>
+  <p>動物実験の結果は、ヒトでも同じように働くとは限りません。また、血液検査の数値が短期間で少し動いたことと、病気の発症そのものが減ることは、別の話です。見出しの強い言葉より、本文で示される対象と条件を確かめる習慣が、振り回されないための近道です。</p>
+  <p>このサイトでは、記事の中で研究の対象や条件にできるだけ触れ、自分に当てはまるかどうかを判断しやすくするよう心がけます。</p>
+  <div class="caution">持病がある方や薬を服用中の方は、研究の条件が自分に当てはまるかどうかを自己判断せず、医師に相談してください。</div>`},
+ {id:"hype", group:"読み方", title:"話題の成分は初期根拠から疑う",
+  body:`<p>「若返り」「老化を止める」といった言葉で紹介される成分は、研究の裏付けより先に話題や宣伝が広がっていることが少なくありません。新しい成分ほど、まず根拠が初期段階であることを前提に、冷静に見る姿勢が大切です。</p>
+  <h2>注意したいサイン</h2>
+  <ul>
+    <li>動物実験の結果だけで、ヒトへの効果を断定している</li>
+    <li>比較試験ではなく、個人の体験談や感想が中心になっている</li>
+    <li>「研究で証明」と書かれているのに、出典（どこで発表された研究か）が示されていない</li>
+    <li>病気が治る、若返るなど、医療でも断定できない表現を使っている</li>
+    <li>期間限定や高額な定期購入など、急いで買わせる売り方が目立つ</li>
+  </ul>
+  <h2>買う前に確認したい3つのこと</h2>
+  <ul>
+    <li>ヒトを対象にした研究があるか。ある場合、対象の年齢や人数、期間はどうか</li>
+    <li>研究で使われた量と、商品に含まれる量が合っているか</li>
+    <li>安全性の情報があるか。服用中の薬との飲み合わせに問題はないか</li>
+  </ul>
+  <h2>「待つ」ことも選択肢です</h2>
+  <p>初期根拠の成分は、将来有望になる可能性もありますが、現時点では確かめられていない部分が大きいのが実情です。睡眠、運動、食事といった根拠の確立した土台を整える方が、費用の面でも確実さの面でも優先度は高くなります。気になる成分があっても、研究が進むまで待つという判断は、決して損ではありません。</p>
+  <div class="caution">サプリメントの利用を考える場合、特に服薬中の方や持病のある方は、開始前に医師や薬剤師に相談してください。</div>`},
+ {id:"policy", group:"編集について", title:"編集方針・根拠の付け方",
+  body:`<p>老化予防ラボは、老化予防に関する研究で分かっていることを、根拠の強さと一緒に伝えることを目的としています。話題性だけで記事を作らず、ある程度の根拠がある内容を中心に発信します。</p>
+  <h2>文章と素材について</h2>
+  <ul>
+    <li>記事の文章は、すべてこのサイトのためにオリジナルの言い回しで書きます。他のサイトや書籍の文章、見出し、画像、構成をそのまま写すことはしません。</li>
+    <li>研究内容は、元の資料を確認したうえで、自分の言葉で要約・言い換えて伝えます。</li>
+    <li>引用が必要な場合は、必要最小限の範囲にとどめ、出典を明記します。</li>
+    <li>記事の図版は、内容をイメージしやすくするための自作のイラスト表現を使い、他者の写真や図表を転載しません。</li>
+  </ul>
+  <h2>優先する資料</h2>
+  <ul>
+    <li>公的機関のガイドラインや、学会の指針</li>
+    <li>査読を経た論文。なかでも、複数の研究をまとめた分析や、比較試験を優先します</li>
+    <li>できるだけ一次資料（元の論文や公式発表）に当たり、二次的な報道や宣伝資料だけで断定しません</li>
+  </ul>
+  <h2>根拠レベルの付け方</h2>
+  <ul>
+    <li><b>確立</b>：複数の質の高い研究で結論がそろい、ガイドライン等にも反映されている</li>
+    <li><b>有望</b>：良い結果が増えているが、対象や条件による差があり断定できない</li>
+    <li><b>初期</b>：動物実験や小規模な研究が中心で、ヒトでの確認がこれから</li>
+  </ul>
+  <p>判断に迷う場合は、低めのレベルを付けるようにします。初期根拠の内容を扱うときは、その旨を記事の中で明記します。</p>
+  <h2>医療情報の扱い</h2>
+  <p>記事は一般的な情報提供であり、医療の診断・治療の代わりになるものではありません。気になる症状がある場合や、個別の体調に合わせた判断が必要な場合は、医師にご相談ください。</p>`},
+ {id:"sources", group:"編集について", title:"出典の確認について",
+  body:`<p>記事の根拠がどこにあるのかを、読む人が確かめられるようにすることが大切だと考えています。そのため、根拠とした資料については、次の情報を示すようにします。</p>
+  <h2>示す情報</h2>
+  <ul>
+    <li>出典名（発表した機関や、掲載された学術誌の名前）</li>
+    <li>発表された年</li>
+    <li>このサイトで内容を確認した日</li>
+    <li>研究の対象や条件など、判断に必要な要点</li>
+  </ul>
+  <h2>確認のしかた</h2>
+  <ul>
+    <li>できるだけ元の論文や公的資料に当たり、要旨だけでなく、対象・方法・結果・限界を確認します。</li>
+    <li>二次的な報道と元の資料で食い違いがある場合は、元の資料を優先します。</li>
+    <li>元の資料を確認できない情報は、断定的な書き方を避け、根拠レベルも低めに付けます。</li>
+  </ul>
+  <h2>引用について</h2>
+  <p>研究内容は原則として、自分の言葉で要約・言い換えて伝えます。元の表現そのものを示す必要がある場合に限り、短い範囲で引用し、出典を明記します。他のサイトの文章や画像をそのまま転載することはしません。</p>`},
+ {id:"corrections", group:"編集について", title:"訂正・更新のお知らせ",
+  body:`<p>研究の世界では、新しい結果によって、これまでの理解が変わることがあります。このサイトでも、内容の正確さを保つために、訂正と更新を次の方針で行います。</p>
+  <h2>訂正・更新するとき</h2>
+  <ul>
+    <li>記事の内容に誤りが見つかったとき</li>
+    <li>公的なガイドラインが改訂されたとき</li>
+    <li>新しい研究により、従来の結論や根拠レベルの見直しが必要になったとき</li>
+    <li>出典を再確認した結果、表現が不正確だと分かったとき</li>
+  </ul>
+  <h2>示し方</h2>
+  <ul>
+    <li>更新した記事には、更新した日付を示します。</li>
+    <li>結論に関わる重要な訂正は、どこをどう直したかが分かるように記します。</li>
+    <li>根拠レベルを変更した場合は、その理由が伝わるようにします。</li>
+  </ul>
+  <h2>現在のお知らせ</h2>
+  <p>2026年12月12日：既存の16本すべての記事に、出典名・発表年・確認日（2026年12月12日）を示す出典リストを追加しました。あわせて、最新のガイドラインや系統的レビューに照らして、睡眠時間、たんぱく質の分け方、ビタミンDなど一部の表現と根拠レベルを見直しました。</p>`}
+];
 
 var state = {cat:"all", ev:0, query:"", followed:{}};
 
@@ -568,12 +740,39 @@ function setCategory(id, scroll){
 }
 document.addEventListener("click",function(e){
   var catBtn=e.target.closest("[data-cat]");
-  if(catBtn){ setCategory(catBtn.dataset.cat,true); }
+  if(catBtn){ setCategory(catBtn.dataset.cat,true); return; }
+  var infoBtn=e.target.closest("[data-info]");
+  if(infoBtn){ openInfo(infoBtn.dataset.info); }
+});
+
+/* info pages (footer) */
+document.getElementById("infoNav").innerHTML = INFO.map(function(p){
+  return '<button data-info="'+p.id+'" aria-current="false"><span>'+p.group+'｜'+p.title+'</span><span class="arr">›</span></button>';
+}).join("");
+function openInfo(id){
+  var p=null;
+  INFO.forEach(function(x){if(x.id===id)p=x;});
+  if(!p)return;
+  document.getElementById("infoContent").innerHTML =
+    '<div class="info-kicker">'+p.group+'</div>'
+    + '<h1>'+p.title+'</h1>'
+    + '<div class="info-body">'+p.body+'</div>';
+  document.querySelectorAll("#infoNav button").forEach(function(b){
+    b.setAttribute("aria-current", b.dataset.info===id ? "true":"false");
+  });
+  document.getElementById("homeView").style.display="none";
+  document.getElementById("detail").classList.remove("open");
+  document.getElementById("info").classList.add("open");
+  window.scrollTo(0,0);
+}
+document.querySelectorAll("[data-info-back]").forEach(function(b){
+  b.addEventListener("click",function(){ showHome(); window.scrollTo(0,0); });
 });
 
 /* detail view */
 function showHome(){
   document.getElementById("detail").classList.remove("open");
+  document.getElementById("info").classList.remove("open");
   document.getElementById("homeView").style.display="";
 }
 function openArticle(id){
@@ -592,6 +791,12 @@ function openArticle(id){
     + a.points.map(function(p){return "<li>"+esc(p)+"</li>";}).join("")
     + '</ul></div>'
     + '<h2>気をつけたいこと</h2><div class="caution">'+esc(a.note)+'</div>'
+    + '<h2>出典</h2><div class="sources"><ul>'
+    + (SOURCES[a.id]||[]).map(function(src){
+        var label=esc(src.name)+'（'+src.year+'年）';
+        return '<li>'+(src.url?'<a href="'+src.url+'" target="_blank" rel="noopener noreferrer">'+label+'</a>':label)+'</li>';
+      }).join("")
+    + '</ul><p class="checked">確認日：2026年12月12日</p></div>'
     + '</div>';
   var rel=ARTICLES.filter(function(x){return x.id!==a.id && x.cat===a.cat;})
     .concat(ARTICLES.filter(function(x){return x.id!==a.id && x.cat!==a.cat;}))
@@ -599,6 +804,7 @@ function openArticle(id){
   document.getElementById("relatedList").innerHTML=rel.map(articleHTML).join("");
   bindOpenButtons(document.getElementById("relatedList"));
   document.getElementById("homeView").style.display="none";
+  document.getElementById("info").classList.remove("open");
   document.getElementById("detail").classList.add("open");
   window.scrollTo(0,0);
 }
