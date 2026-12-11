@@ -26,12 +26,18 @@
 
   /* ===== Header ===== */
   header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid #e6e6e6}
-  .head-row{display:flex;align-items:center;gap:10px;padding:10px 0}
-  .logo{display:flex;align-items:center;gap:9px;text-align:left;padding:4px 0;min-height:44px}
-  .logo-mark{width:34px;height:34px;flex:none}
-  .logo-name{font-size:21px;font-weight:900;letter-spacing:.01em;line-height:1.15;white-space:nowrap}
+  .head-row{display:flex;align-items:center;gap:8px;padding:10px 0}
+  .logo{display:flex;align-items:center;gap:8px;text-align:left;padding:4px 0;min-height:44px;min-width:0}
+  .logo-mark{width:32px;height:32px;flex:none}
+  .logo-text{display:flex;flex-direction:column;min-width:0}
+  .logo-name{font-size:20px;font-weight:900;letter-spacing:.01em;line-height:1.15;white-space:nowrap}
   .logo-name .thin{color:#8a8a8a;font-weight:500}
-  .logo-sub{display:none;color:#777;font-size:11.5px;margin-left:4px}
+  .logo-sub{color:#777;font-size:9px;line-height:1.35;margin-top:2px;max-width:11em}
+  .supervision{
+    flex:none;border:1.5px solid #e84393;border-radius:8px;padding:5px 8px;
+    color:#c2255c;font-size:10.5px;font-weight:700;line-height:1.35;text-align:center;white-space:nowrap;
+  }
+  .supervision span{display:block}
   .head-actions{margin-left:auto;display:flex;align-items:center;gap:6px}
   .btn-news{background:#111;color:#fff;font-weight:700;font-size:13.5px;padding:0 16px;height:44px;display:none;align-items:center}
   .btn-news:hover{background:#333}
@@ -145,9 +151,22 @@
   .disclaimer{border-top:1px solid #ddd;margin-top:36px;padding-top:18px;font-size:12px;color:#888;line-height:1.8}
   .copyright{font-size:12px;color:#999;margin-top:10px}
 
+  @media (max-width:360px){
+    .head-row{gap:5px}
+    .logo{gap:5px}
+    .logo-mark{width:26px;height:26px}
+    .logo-name{font-size:17px}
+    .logo-sub{font-size:8px}
+    .supervision{font-size:9.5px;padding:4px 6px}
+    .icon-btn{width:40px}
+  }
   @media (min-width:640px){
     .wrap{padding:0 24px}
-    .logo-sub{display:inline}
+    .logo-mark{width:34px;height:34px}
+    .logo-name{font-size:21px}
+    .logo-text{flex-direction:row;align-items:baseline;gap:8px}
+    .logo-sub{font-size:11.5px;margin-top:0;max-width:none;white-space:nowrap}
+    .supervision{font-size:11px;padding:6px 10px}
     .btn-news{display:inline-flex}
     .hero-inner{padding:170px 36px 34px}
     .hero h1{font-size:44px}
@@ -178,9 +197,16 @@
           <circle cx="20" cy="20" r="16" fill="none" stroke="url(#lg)" stroke-width="5"/>
           <circle cx="20" cy="20" r="5.5" fill="#2b8a3e"/>
         </svg>
-        <span class="logo-name">老化予防<span class="thin">ラボ</span></span>
-        <span class="logo-sub">健康長寿と若々しさのニュースメディア</span>
+        <span class="logo-text">
+          <span class="logo-name">老化予防<span class="thin">ラボ</span></span>
+          <span class="logo-sub">健康長寿と若々しさのニュースメディア</span>
+        </span>
       </button>
+      <div class="supervision">
+        <span>藤原整形脳神経</span>
+        <span>リハビリクリニック</span>
+        <span>理学療法士監修</span>
+      </div>
       <div class="head-actions">
         <button class="btn-news" id="newsBtn">ニュースレター</button>
         <button class="icon-btn" id="searchBtn" aria-label="記事を検索" aria-expanded="false">
