@@ -222,10 +222,39 @@
     .foot-grid .foot-themes{grid-column:auto}
     .foot-grid .foot-themes ul{grid-template-columns:1fr}
   }
-  @media (min-width:960px){
-    .layout{display:grid;grid-template-columns:minmax(0,1fr) 308px;gap:52px;align-items:start}
-    aside{margin-top:22px;position:sticky;top:132px}
+  /* PC：左右2カラムをそれぞれ独立スクロール。カーソルのある側だけが動く。
+     レイアウト全体をヘッダーの下に固定し、各カラムの高さを画面内に収めることで、
+     右側の下の方まで必ず届くようにする（携帯では無効＝ページ全体が1カラムでスクロール） */
+  @media (min-width:960px) and (min-height:560px){
+    .layout{
+      display:grid;grid-template-columns:minmax(0,1fr) 308px;gap:52px;align-items:stretch;
+      position:sticky;top:var(--pin-top,126px);
+      height:calc(100dvh - var(--pin-top,126px));
+      padding-top:0;padding-bottom:0;
+    }
+    .col-main,.col-side{
+      overflow-y:auto;overflow-x:hidden;min-height:0;height:100%;
+      scrollbar-width:thin;scrollbar-color:transparent transparent;
+    }
+    .col-main{padding:0 18px 56px 2px}
+    .col-side{margin-top:0;padding:22px 14px 56px 2px}
+    .col-main:hover,.col-side:hover,.col-main:focus-within,.col-side:focus-within{scrollbar-color:#c9c9c9 transparent}
+    .col-main::-webkit-scrollbar,.col-side::-webkit-scrollbar{width:8px}
+    .col-main::-webkit-scrollbar-track,.col-side::-webkit-scrollbar-track{background:transparent}
+    .col-main::-webkit-scrollbar-thumb,.col-side::-webkit-scrollbar-thumb{background:transparent;border-radius:4px}
+    .col-main:hover::-webkit-scrollbar-thumb,.col-side:hover::-webkit-scrollbar-thumb,
+    .col-main:focus-within::-webkit-scrollbar-thumb,.col-side:focus-within::-webkit-scrollbar-thumb{background:#c9c9c9}
+    .col-main:focus-visible,.col-side:focus-visible{outline:2px solid #3b5bdb;outline-offset:-2px}
     .hero{margin-top:0}
+  }
+  @media (min-width:960px) and (max-height:559px){
+    /* 背の低い画面では分割スクロールをやめ、通常のページスクロールに戻す */
+    .layout{display:grid;grid-template-columns:minmax(0,1fr) 308px;gap:52px;align-items:start}
+    aside{margin-top:22px}
+  }
+  @media print{
+    .layout{position:static;height:auto}
+    .col-main,.col-side{overflow:visible;height:auto}
   }
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -285,8 +314,8 @@
     </div>
   </section>
 
-  <div class="wrap layout">
-    <section aria-label="記事一覧">
+  <div class="wrap layout" id="layoutCols">
+    <section class="col-main" id="colMain" aria-label="記事一覧">
       <div class="list-head">
         <h2 id="listTitle">新着記事</h2>
         <span class="count-note" id="countNote"></span>
@@ -301,7 +330,7 @@
       </div>
     </section>
 
-    <aside>
+    <aside class="col-side" id="colSide" aria-label="根拠の強さの見方・フォロー・よく読まれている記事">
       <div class="side-box">
         <h2>「根拠の強さ」の見方</h2>
         <div class="legend">
@@ -1087,6 +1116,7 @@ var evBox = document.getElementById("evFilters");
     evBox.querySelectorAll(".chip").forEach(function(x){x.setAttribute("aria-pressed","false");});
     b.setAttribute("aria-pressed","true");
     renderList();
+    resetMainColumn();
   });
   evBox.appendChild(b);
 });
@@ -1152,6 +1182,7 @@ function setCategory(id, scroll){
   document.getElementById("heroTag").textContent = id==="all" ? "老化予防" : "テーマ";
   showHome();
   renderList();
+  resetMainColumn();
   if(scroll) window.scrollTo({top:0,behavior:"smooth"});
 }
 document.addEventListener("click",function(e){
@@ -1239,7 +1270,7 @@ document.getElementById("logoBtn").addEventListener("click",function(){
 });
 document.getElementById("newsBtn").addEventListener("click",function(){
   showHome();
-  document.getElementById("followBox").scrollIntoView({behavior:"smooth",block:"center"});
+  goToFollow();
 });
 
 /* search */
@@ -1253,13 +1284,107 @@ document.getElementById("searchForm").addEventListener("submit",function(e){
   e.preventDefault();
   state.query=document.getElementById("searchInput").value.trim();
   showHome(); renderList();
-  document.getElementById("articleList").scrollIntoView({behavior:"smooth"});
+  goToList();
 });
 document.getElementById("resetBtn").addEventListener("click",function(){
   state.ev=0; state.query=""; document.getElementById("searchInput").value="";
   evBox.querySelectorAll(".chip").forEach(function(x,i){x.setAttribute("aria-pressed",i===0?"true":"false");});
   setCategory("all",false);
 });
+
+/* ===== PC左右独立スクロール =====
+   カラム自体はCSSのoverflowで、カーソルのある側だけがスクロールする。
+   ここでは「バナーが見えている間は、まずページを送ってカラムをヘッダーの下に
+   収めてからカラム内をスクロールする」調整だけを行う。これがないと、
+   カラムの下端が画面外にはみ出したままになり、下の方に届かなくなる。 */
+var dualMq = window.matchMedia("(min-width:960px) and (min-height:560px)");
+var layoutCols = document.getElementById("layoutCols");
+var colMainEl = document.getElementById("colMain");
+var colSideEl = document.getElementById("colSide");
+function dualScrollActive(){ return dualMq.matches; }
+function pinTopPx(){
+  var h = document.querySelector("header");
+  return h ? h.offsetHeight : 126;
+}
+function pinLayout(){
+  var rect = layoutCols.getBoundingClientRect();
+  var top = pinTopPx();
+  if (Math.abs(rect.top - top) > 1){
+    window.scrollTo({top: window.scrollY + rect.top - top, behavior:"instant"});
+  }
+}
+function resetMainColumn(){
+  var el = document.getElementById("colMain");
+  if (el) el.scrollTop = 0;
+}
+function goToList(){
+  if (dualScrollActive()){
+    resetMainColumn();
+    pinLayout();
+  } else {
+    document.getElementById("articleList").scrollIntoView({behavior:"smooth"});
+  }
+}
+function goToFollow(){
+  var box = document.getElementById("followBox");
+  if (!dualScrollActive()){
+    box.scrollIntoView({behavior:"smooth",block:"center"});
+    return;
+  }
+  pinLayout();
+  var asideRect = colSideEl.getBoundingClientRect();
+  var boxRect = box.getBoundingClientRect();
+  var target = colSideEl.scrollTop + (boxRect.top - asideRect.top)
+    - Math.max(0,(colSideEl.clientHeight - boxRect.height)/2);
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  colSideEl.scrollTo({top:target, behavior: reduce ? "auto" : "smooth"});
+}
+/* ヘッダーの高さ（検索バーを開いたときも含む）に合わせて固定位置を更新 */
+function syncPinTop(){
+  document.documentElement.style.setProperty("--pin-top", pinTopPx()+"px");
+}
+syncPinTop();
+if (window.ResizeObserver){
+  new ResizeObserver(syncPinTop).observe(document.querySelector("header"));
+}
+window.addEventListener("resize", syncPinTop);
+
+[colMainEl, colSideEl].forEach(function(col){
+  var lastTop = 0;
+  col.addEventListener("wheel", function(e){
+    if (!dualScrollActive() || e.ctrlKey) return;
+    var delta = e.deltaY;
+    if (e.deltaMode === 1) delta *= 16;
+    else if (e.deltaMode === 2) delta *= window.innerHeight;
+    if (delta <= 0) return;
+    var rect = layoutCols.getBoundingClientRect();
+    var top = pinTopPx();
+    if (rect.top > top + 1){
+      /* まだバナーが見えている：先にページを送り、カラムを画面内に収める */
+      e.preventDefault();
+      window.scrollBy({top: Math.min(delta, rect.top - top), behavior:"instant"});
+    }
+    /* 収まった後は通常通り、カーソルのあるカラムだけがスクロールする。
+       カラムの最下部まで来たら、そのままページが送られてフッターが見える */
+  }, {passive:false});
+  col.addEventListener("scroll", function(){
+    var now = col.scrollTop;
+    var goingDown = now > lastTop;
+    lastTop = now;
+    if (!dualScrollActive() || !goingDown) return;
+    /* タッチ・キーボード・スクロールバー操作でも下端が画面外に残らないよう収める */
+    if (layoutCols.getBoundingClientRect().top > pinTopPx() + 1) pinLayout();
+  }, {passive:true});
+});
+function syncColumnTabIndex(){
+  [colMainEl, colSideEl].forEach(function(col){
+    if (dualScrollActive()) col.setAttribute("tabindex","0");
+    else col.removeAttribute("tabindex");
+  });
+}
+syncColumnTabIndex();
+if (dualMq.addEventListener) dualMq.addEventListener("change", syncColumnTabIndex);
+else if (dualMq.addListener) dualMq.addListener(syncColumnTabIndex);
 
 setCategory("all",false);
 </script>
