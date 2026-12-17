@@ -1442,6 +1442,7 @@ function openArticle(id){
   var a=null;
   ARTICLES.forEach(function(x){if(x.id===id)a=x;});
   if(!a)return;
+  if(location.hash!=="#article="+id){try{history.replaceState(null,"","#article="+id);}catch(e){}}
   var c=catOf(a.cat);
   document.getElementById("detailContent").innerHTML =
     '<div class="detail-cat" style="--c:'+c.color+'">'+c.label+'</div>'
@@ -1623,6 +1624,13 @@ if (dualMq.addEventListener) dualMq.addEventListener("change", syncColumnTabInde
 else if (dualMq.addListener) dualMq.addListener(syncColumnTabIndex);
 
 setCategory("all",false);
+/* 記事への直接リンク（例：#article=89）。予約サイトのPICK UPおすすめ記事から使う */
+function openArticleFromHash(){
+  var m=/^#article=(\d+)$/.exec(location.hash||"");
+  if(m)openArticle(Number(m[1]));
+}
+window.addEventListener("hashchange",openArticleFromHash);
+openArticleFromHash();
 </script>
 </body>
 </html>
